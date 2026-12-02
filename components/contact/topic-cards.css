@@ -1,0 +1,44 @@
+/* Contact topic cards (.tc-*), loaded by TopicCards.tsx: cinematic photo cards with a faded brand tint, light at the
+   top and strong at the foot, the topic large in white on the picture, a white circle badge
+   with the icon in the top corner. 2×2, filling the column on desktop so the cards end level with the form. */
+.tc{ flex:1; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); grid-auto-rows:1fr; gap:16px; text-align:left; }
+
+.tc-card{ --tone:#5B299D; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end;
+  min-height:200px; padding:22px; border-radius:24px; background:var(--tone); color:#fff;
+  box-shadow:0 22px 40px -28px rgba(40,16,80,.6); transition: translate .3s cubic-bezier(.23,1,.32,1); }
+.tc-card:hover{ translate:0 -4px; }
+.tc-card--red{ --tone:#B3121A; }
+.tc-card--orange{ --tone:#C4501C; }
+.tc-card--violet{ --tone:#3B1A7A; }
+/* the faded tint (owner): the photo in its own colours, the brand colour laid over it light at the top and building
+   to strong at the foot, behind the white type */
+.tc-img{ z-index:-2; object-fit:cover; }
+.tc-card::before{ content:""; position:absolute; inset:0; z-index:-1; background:var(--tone); pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.14) 0%, rgba(0,0,0,.34) 38%, rgba(0,0,0,.78) 72%, rgba(0,0,0,.94) 100%);
+  mask-image:linear-gradient(to bottom, rgba(0,0,0,.14) 0%, rgba(0,0,0,.34) 38%, rgba(0,0,0,.78) 72%, rgba(0,0,0,.94) 100%); }
+
+/* the homepage card badge: a white circle with the icon in the card's colour */
+.tc-badge{ position:absolute; top:16px; right:16px; display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:#fff; color:var(--tone); }
+
+/* the topic and its line, white on the picture, each on one line */
+.tc-title{ margin:0; font-family:var(--font-heading); font-size:23px; font-weight:800; line-height:1.15; letter-spacing:-.015em; color:#fff; white-space:nowrap; text-shadow:0 2px 14px rgba(0,0,0,.25); }
+.tc-desc{ margin:5px 0 0; font-size:14px; font-weight:500; line-height:1.4; color:rgba(255,255,255,.88); white-space:nowrap; }
+
+@media (min-width:1280px) and (max-width:1439px){
+  .tc-title{ font-size:20px; }
+}
+/* small laptops: the column beside the form is narrow, so the cards stack as wide rows, text centred vertically */
+@media (min-width:1024px) and (max-width:1279px){
+  .tc{ grid-template-columns:minmax(0, 1fr); gap:12px; }
+  .tc-card{ min-height:0; justify-content:center; padding:0 22px; }
+  .tc-badge{ top:50%; translate:0 -50%; right:18px; }
+  .tc-title{ font-size:19px; }
+  .tc-desc{ font-size:13px; }
+}
+@media (max-width:639px){
+  .tc{ grid-template-columns:minmax(0, 1fr); grid-auto-rows:auto; }
+  .tc-card{ aspect-ratio:16 / 10; min-height:0; }
+}
+@media (prefers-reduced-motion: reduce){
+  .tc-card{ transition:none; }
+}

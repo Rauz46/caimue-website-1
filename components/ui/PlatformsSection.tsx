@@ -36,6 +36,8 @@ function Scribble({ className, d, color = "currentColor", rotate = 0 }: { classN
 
 // ── Channel data ──────────────────────────────────────────────
 // TODO: paste the Ennamo & Startup Musings YouTube channel URLs when available (currently "#").
+// TODO: paste each channel's own Instagram URL when available; until then they point to Caimue's Instagram
+// (instagram.com/caimue_inc, as in the footer), never to a guessed handle.
 export type Channel = {
     logo: string;
     logoClass: string;
@@ -58,6 +60,7 @@ export const channels: Channel[] = [
         language: "Malayalam",
         description: "Original Malayalam short films and micro-series. New faces, familiar feelings.",
         youtube: "https://www.youtube.com/@ennitto",
+        instagram: "https://www.instagram.com/caimue_inc",
         from: "#E11D74",
         to: "#0FB5A6",
         delay: 0.2,
@@ -69,6 +72,7 @@ export const channels: Channel[] = [
         language: "Tamil",
         description: "Original Tamil shorts and micro-series, made in Chennai.",
         youtube: "https://www.youtube.com/channel/UCXWl6JIzlHIJCYbaCvV_VFg",
+        instagram: "https://www.instagram.com/caimue_inc",
         from: "#6D5BF0",
         to: "#F0435A",
         delay: 0.3,
@@ -80,6 +84,7 @@ export const channels: Channel[] = [
         language: "English",
         description: "How technology companies are built, told by the people building them.",
         youtube: "https://www.youtube.com/@TeqThots",
+        instagram: "https://www.instagram.com/caimue_inc",
         from: "#7C3AED",
         to: "#F59E0B",
         delay: 0.4,

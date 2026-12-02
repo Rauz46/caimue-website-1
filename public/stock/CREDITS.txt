@@ -2,3 +2,10 @@ Stock people (owner 10 Nov 2026: "use stock and free to use people pics, we can 
 All from Unsplash (Unsplash License: free to use, no attribution required), cropped and converted:
 c-owner.webp <- unsplash photo-1659355894406-977b8c4503d5, unsplash.com/photos/T_p4HhTdbeo (background removed locally with rembg, bria model; 27 Nov 2026)
 c-artist.webp <- unsplash photo-1646979201169-e83d743bfa8d (background removed locally with rembg, bria model)
+brands/ignitho-hiring.webp, ignitho-academy.webp <- frames (2s) from Ignitho India's own LinkedIn videos (client work), linked from the Ignitho tab on the homepage (2 Dec 2026)
+offices/office-tampa-hq.webp, office-london-hq.webp, office-chennai-hq.webp (full 1536px, quality 92) <- office photos from aventei.com/contact (Aventei Capital, Caimue's parent portfolio; owner asked to use them, 2 Dec 2026)
+contact/topic-*.webp (Contact page topic cards, 2 Dec 2026) <- Unsplash, free under the Unsplash License (unsplash.com/license):
+  topic-invest.webp  photo-1758520144427-ddb02ac74e9d (unsplash.com/photos/two-women-shaking-hands-across-a-desk-9TF9pMrCFMo)
+  topic-film.webp    photo-1543235074-4768b5c2233c (unsplash.com/photos/black-shoulder-mount-camera-Wnly2mV4YKw)
+  topic-brand.webp   photo-1758691736980-c619fa4203bb (unsplash.com/photos/team-brainstorming-ideas-on-a-glass-wall-with-sticky-notes-2kHqlCwj35E)
+  topic-team.webp    photo-1572021335469-31706a17aaef (unsplash.com/photos/four-coworkers-smiling-around-laptop-at-table-Of_m3hMsoAA)

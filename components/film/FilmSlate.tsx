@@ -14,7 +14,7 @@ import "./film-slate.css";
 const OFFICES = [
     { city: "Tampa", hq: true, address: ["1211, Tech Blvd., #23,", "Tampa, FL 33619"], country: "United States" },
     { city: "Chennai", hq: false, address: ["6th Floor, Arihant Technopolis,", "Chennai, Tamil Nadu 600096"], country: "India" },
-    { city: "London", hq: false, address: ["SINC, 12-16 Addiscombe Road,", "Croydon, London CR0 0XT"], country: "United Kingdom" },
+    { city: "London", hq: false, address: ["75 King William Street,", "London EC4N 7BE"], country: "United Kingdom" },
 ];
 
 export function FilmSlates() {

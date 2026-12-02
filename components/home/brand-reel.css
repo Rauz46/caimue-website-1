@@ -40,7 +40,7 @@
 .br{ container-type:inline-size; }
 .br-panel{ --gap:20px; --h:calc((100cqw - var(--gap)) * .68 * 9 / 16); }
 /* tops stay put and the button below never jumps between brands */
-@media (min-width:1024px){ .br-panel{ min-height:calc(var(--h) + 56px); } }
+@media (min-width:1024px){ .br-panel{ min-height:calc(var(--h) + 56px); display:flex; flex-direction:column; justify-content:center; } }
 /* switching brands: the videos rise in one after another */
 .br-clip{ animation: br-rise .6s cubic-bezier(.23,1,.32,1) both; animation-delay:calc(var(--i, 0) * 80ms); }
 @keyframes br-rise{ from{ opacity:0; translate:0 16px; } }
@@ -54,9 +54,18 @@
 .br-set--wide > .br-clip:not(:first-child) .br-frame{ flex:1; min-height:0; }
 /* vertical: side by side at the same height, centred */
 .br-set--tall, .br-set--mixed{ grid-auto-flow:column; grid-auto-columns:max-content; justify-content:center; }
-.br-set--tall .br-frame, .br-set--mixed .br-frame{ height:var(--h); }
-.br-set--tall .br-clip, .br-set--mixed .br-clip--short{ width:calc(var(--h) * 9 / 16); }
-.br-set--mixed .br-clip:not(.br-clip--short){ width:calc(var(--h) * 16 / 9); }
+.br-set--tall .br-frame{ height:var(--h); }
+.br-set--tall .br-clip{ width:calc(var(--h) * 9 / 16); }
+/* wide and vertical together (e.g. one YouTube film and two LinkedIn verticals): every frame is the section's height
+   (--h), so tops, bottoms and titles share one line as on the other tabs. The vertical videos are --h tall at 9:16;
+   the wide film fills the width left beside them, shown whole (never cropped) in the frame's deep purple */
+.br-set--mixed{ display:flex; align-items:flex-start; gap:var(--gap); }
+.br-set--mixed .br-frame{ height:var(--h); }
+.br-set--mixed .br-clip--short{ flex:none; width:calc(var(--h) * 9 / 16); }
+.br-set--mixed .br-clip:not(.br-clip--short){ flex:1; min-width:0; }
+.br-set--mixed .br-clip:not(.br-clip--short) .br-img{ object-fit:contain; }
+/* above and below the film: its own top and bottom edge colours (set per video), split at the middle */
+.br-set--mixed .br-clip:not(.br-clip--short) .br-frame{ background:linear-gradient(var(--edge-top, #1B0B3A) 50%, var(--edge-bot, #1B0B3A) 50%); }
 
 /* one video: its frame and its title */
 .br-clip{ margin:0; min-width:0; }
@@ -76,6 +85,7 @@
 .br-badges{ position:absolute; right:10px; bottom:10px; display:flex; gap:6px; }
 .br-badge{ padding:3px 8px; border-radius:7px; background:rgba(16,8,32,.8); color:#fff; font-size:12px; font-weight:600; line-height:1.4; letter-spacing:.01em; font-variant-numeric:tabular-nums; }
 .br-badge--short{ background:#E31B23; }
+.br-badge--li{ background:#0A66C2; }
 
 /* tablets and phones: the large wide video on top, the other two side by side under it; vertical videos share the row */
 @media (max-width:1023px){
@@ -96,10 +106,16 @@
     scroll-snap-type:x mandatory; scrollbar-width:none; }
   .br-set--tall::-webkit-scrollbar{ display:none; }
   .br-set--tall .br-clip{ scroll-snap-align:start; }
-  .br-set--mixed{ grid-auto-flow:row; grid-auto-columns:auto; }
-  .br-set--mixed .br-clip{ width:auto; }
+  /* wide and vertical together: the wide video across the top, the vertical ones three across under it */
+  .br-set--mixed{ display:grid; grid-auto-flow:row; grid-auto-columns:auto; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px 12px; }
+  .br-set--mixed .br-clip, .br-set--mixed .br-clip--short, .br-set--mixed .br-clip:not(.br-clip--short){ width:auto; }
+  .br-set--mixed .br-clip:not(.br-clip--short){ grid-column:1 / -1; }
   .br-set--mixed .br-frame{ height:auto; aspect-ratio:16 / 9; }
-  .br-set--mixed .br-clip--short .br-frame{ aspect-ratio:9 / 16; }
+  .br-set--mixed .br-clip:not(.br-clip--short) .br-img{ object-fit:cover; }
+  .br-set--mixed .br-clip--short .br-frame{ height:auto; aspect-ratio:9 / 16; border-radius:14px; }
+  .br-set--mixed .br-clip--short .br-badges{ right:6px; bottom:6px; gap:4px; }
+  .br-set--mixed .br-clip--short .br-badge{ padding:2px 5px; font-size:10px; }
+  .br-set--mixed .br-clip--short .br-caption{ font-size:.75rem; }
   .br-frame{ border-radius:18px; }
   .br-caption{ font-size:.85rem; }
 }
