@@ -1,4 +1,4 @@
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Instagram, Play } from "lucide-react";
 import type { Channel } from "@/components/ui/PlatformsSection";
 import "./format-flip.css";
 
@@ -35,7 +35,8 @@ export function FormatFlip({ formats, channels, title, text }: { formats: FfForm
                 <p className="ff-lede text-[#4A3F5C] text-base md:text-lg leading-relaxed">{text}</p>
             </div>
 
-            {/* the channels: die-cut logo stickers on one baseline, each with its language, words and YouTube link.
+            {/* the channels: die-cut logo stickers on one baseline, each with its words and links ("Coming soon" in the link row
+                for a channel not yet live; the language line removed, 2 Dec).
                 Still; on hover a sticker straightens and lifts a little */}
             <ul className="ff-chs" aria-label="Our channels">
                 {channels.map((c) => (
@@ -51,12 +52,21 @@ export function FormatFlip({ formats, channels, title, text }: { formats: FfForm
                                 <img src={STICKER[c.name]} alt="" loading="lazy" decoding="async" data-n={c.name} />
                             </a>
                         )}
-                        <span className="ff-ch__lang">{c.language}</span>
-                        <p className="ff-ch__text">{c.description}</p>
-                        {!c.comingSoon && (
-                            <a className="ff-ch__go" href={c.youtube} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} on YouTube`}>
-                                <span aria-hidden><Play size={9} fill="currentColor" strokeWidth={0} /></span> YouTube
-                            </a>
+                        {/* each text wraps to three even lines: its width follows its own length (the words never change) */}
+                        <p className="ff-ch__text" style={{ ["--chars" as string]: c.description.length } as React.CSSProperties}>{c.description}</p>
+                        {c.comingSoon ? (
+                            <div className="ff-ch__links"><span className="ff-ch__soon">Coming soon</span></div>
+                        ) : (
+                            <div className="ff-ch__links">
+                                <a className="ff-ch__go" href={c.youtube} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} on YouTube`}>
+                                    <span aria-hidden><Play size={9} fill="currentColor" strokeWidth={0} /></span> YouTube
+                                </a>
+                                {c.instagram && (
+                                    <a className="ff-ch__go ff-ch__go--ig" href={c.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} on Instagram`}>
+                                        <span aria-hidden><Instagram size={11} strokeWidth={2.4} /></span> Instagram
+                                    </a>
+                                )}
+                            </div>
                         )}
                     </li>
                 ))}

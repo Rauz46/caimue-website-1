@@ -8,6 +8,7 @@ import { HeroGrid } from "@/components/effects/HeroGrid";
 import { FloatingScribbles } from "@/components/effects/FloatingScribbles";
 import { CrewGrid } from "@/components/about/CrewGrid";
 import { OfficeCards } from "@/components/contact/OfficeCards";
+import { Beliefs } from "@/components/about/Beliefs";
 
 // ============================================
 // DATA ARRAYS
@@ -33,10 +34,10 @@ const allTeam = [
     bio: "Builds the websites that carry every story. Self-taught, fast-shipping, quietly essential.",
     fun: "Ships a feature between two cups of chai", tags: ["Web", "Dev"] },
   { name: "Manjusri S",         role: "Marketing Associate",      image: "/team/v3/manjusri.webp", color: "#F59E0B",
-    bio: "With a marketer’s eye, a creative mindset and a passion for storytelling.",
+    bio: "With a marketer’s eye, a creative mindset and a passion for storytelling, Manjusri steps in as Marketing Associate.",
     fun: "", tags: [] },
   { name: "Roshan S",           role: "Junior Associate, Content Creator", image: "/team/v3/roshan.webp", color: "#10B981",
-    bio: "With a creative eye, a storyteller’s mind and a passion for content that connects.",
+    bio: "With a creative eye, a storyteller’s mind and a passion for content that connects, Roshan steps in as Content Creator.",
     fun: "", tags: [] },
 ];
 
@@ -50,10 +51,10 @@ const clients = [
 ];
 
 const beliefs = [
-  { title: "Story First",       line: "Format, platform and budget come after. If the story is not worth watching, nothing else matters.", rotation: "-rotate-[3deg]", tape: "#C4B5FD" },
-  { title: "Rooted In Language", line: "Tamil and Malayalam, written from inside the culture.",                                                 rotation: "rotate-[2deg]",  tape: "#FBCFE8" },
-  { title: "New Talent",        line: "We would rather discover an artist than rent a famous one.",                                            rotation: "-rotate-[2deg]", tape: "#FDE68A" },
-  { title: "Lean And AI-First", line: "Small team, fast cycles, every rupee on the screen.",                                                    rotation: "rotate-[3deg]",  tape: "#A5F3FC" },
+  { title: "Story First",       line: "Format, platform and budget come second. If the story is weak, nothing else matters.", rotation: "-rotate-[3deg]", tape: "#C4B5FD" },
+  { title: "Rooted In Language", line: "Tamil and Malayalam stories, written from inside the culture, in the language they are lived in.",                                                 rotation: "rotate-[2deg]",  tape: "#FBCFE8" },
+  { title: "New Talent",        line: "We would rather discover a new artist and give them the screen than rent a famous face.",                                            rotation: "-rotate-[2deg]", tape: "#FDE68A" },
+  { title: "Lean And AI-First", line: "A small team working in fast cycles, so every rupee of the budget ends up on the screen.",                                                    rotation: "rotate-[3deg]",  tape: "#A5F3FC" },
 ];
 
 const cultureCards = [
@@ -255,7 +256,7 @@ export default function AboutPage() {
             </p>
           </motion.div>
 
-          {/* The crew, ported from Humaan team section: cut-outs on rounded cards, staggered columns, name pill (27 Nov) */}
+          {/* the crew, ported 1:1 from the ignitho.com/about Leadership Team cards (2 Dec) */}
           <div className="mt-10 md:mt-12">
             <CrewGrid crew={allTeam} />
           </div>
@@ -291,26 +292,8 @@ export default function AboutPage() {
             </h2>
           </motion.div>
 
-          {/* Belief notes: the crew board's paper-and-tape cards, text only */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 max-w-[1080px] mx-auto">
-            {beliefs.map((b, i) => (
-              <motion.div
-                key={b.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className={`${b.rotation} relative bg-white shadow-lg px-6 pt-9 pb-7 w-full max-w-[320px] mx-auto text-center transition-[translate,rotate,box-shadow] duration-250 ease-out hover:-translate-y-1 hover:shadow-xl hover:rotate-0 cursor-default`}
-              >
-                <div
-                  className="absolute -top-3 left-1/2 w-14 h-6 rounded-sm opacity-80"
-                  style={{ background: b.tape, transform: "translateX(-50%) rotate(-2deg)", boxShadow: "0 1px 3px rgba(0,0,0,0.15)" }}
-                />
-                <p className="text-xl font-bold text-gray-900 font-serif leading-tight mb-3">{b.title}</p>
-                <p className="text-[15px] text-[#4A3F5C] leading-relaxed font-sans [text-wrap:pretty]">{b.line}</p>
-              </motion.div>
-            ))}
-          </div>
+          {/* the beliefs as a port of the commitments cards on microsoft.com/en-us/about, with our film stills (2 Dec) */}
+          <Beliefs beliefs={beliefs} />
         </div>
       </section>
 
@@ -336,7 +319,6 @@ export default function AboutPage() {
           <div className="text-left">
             <OfficeCards />
           </div>
-          <p className="mt-10 text-[#4A3F5C] text-base">Part of the Nuivio / Aventei portfolio.</p>
         </div>
       </section>
 

@@ -1,0 +1,44 @@
+/* What We Believe (.bl-*), loaded by Beliefs.tsx: microsoft.com/en-us/about commitments cards, measured at 1440
+   (card 303px, photo 160px, 10px colour bar, 24px body padding, 22px title, 16px line), in Caimue logo colours,
+   with a light touch of the homepage cards: 24px corners, a round icon chip on the colour bar, a soft corner disc. */
+.bl{ --w:min(1284px, 100vw - 48px); list-style:none; width:var(--w); margin:0 0 0 calc(50% - var(--w) / 2); padding:0;
+  display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:24px; text-align:left; }
+
+.bl-card{ --c:#5B299D; --t:#F1EAFC; --ink:#fff; position:relative; display:flex; flex-direction:column; overflow:hidden; border-radius:24px; background:#fff;
+  box-shadow:0 18px 36px -24px rgba(46,16,101,.45), 0 1px 3px rgba(46,16,101,.08); transition: translate .3s cubic-bezier(.23,1,.32,1); }
+.bl-card:hover{ translate:0 -4px; }
+.bl-card--1{ --c:#E31B23; --t:#FDEBEC; }
+.bl-card--2{ --c:#FF6A00; --t:#FFF0E5; --ink:#1B0F33; }
+.bl-card--3{ --c:#8E63E0; --t:#F3EEFC; }
+
+/* the photo with its speech bubble; the colour bar under it */
+.bl-photo{ position:relative; aspect-ratio:303 / 170; border-bottom:10px solid var(--c); background:#E6DCF5; }
+.bl-img{ object-fit:cover; }
+.bl-bubble{ position:absolute; z-index:1; left:14px; top:14px; max-width:calc(100% - 32px); padding:5px 10px; border-radius:6px; background:var(--c); color:var(--ink);
+  font-size:12px; font-weight:600; line-height:1.3; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.18); }
+.bl-bubble::after{ content:""; position:absolute; left:14px; bottom:-5px; width:10px; height:10px; background:var(--c); rotate:45deg; z-index:-1; }
+
+/* the body: a soft quarter disc of the card's tint in the corner (the homepage cards' disc, quietly) */
+.bl-body{ position:relative; isolation:isolate; flex:1; padding:24px 24px 32px; }
+.bl-body::after{ content:""; position:absolute; z-index:-1; right:-70px; bottom:-70px; width:170px; height:170px; border-radius:50%; background:var(--t); }
+/* the round icon chip, sitting on the colour bar at the right */
+.bl-ic{ position:absolute; right:20px; top:-34px; width:48px; height:48px; display:grid; place-items:center; border-radius:50%;
+  background:var(--c); color:var(--ink); box-shadow:0 0 0 4px #fff; }
+
+.bl-title{ margin:0 0 8px; padding-right:44px; font-family:var(--font-heading); font-size:22px; font-weight:700; line-height:1.25; color:#1B0F33; }
+.bl-line{ margin:0; font-size:16px; line-height:1.5; color:#2A2238; text-wrap:pretty; }
+
+/* small laptops (four narrower cards): the line sets a touch smaller so every card stays at three lines */
+@media (min-width:1200px) and (max-width:1365px){
+  .bl-line{ font-size:15px; }
+  .bl-body{ padding-inline:20px; }
+}
+@media (max-width:1199px){
+  .bl{ --w:min(760px, 100vw - 48px); grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width:719px){
+  .bl{ --w:min(440px, 100vw - 32px); grid-template-columns:minmax(0, 1fr); gap:20px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .bl-card{ transition:none; }
+}

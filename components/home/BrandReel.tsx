@@ -18,23 +18,30 @@ import "./brand-reel.css";
 // short: a vertical YouTube Short. pillar: vertical footage uploaded inside a wide (16:9) video, shown as vertical too.
 // sd: the video has no high-resolution thumbnail, so the standard one is used. bars: the picture itself carries
 // cinema bars above and below; the cover zooms past them.
-export type ReelVideo = { id: string; title: string; time: string; short?: boolean; pillar?: boolean; sd?: boolean; bars?: boolean };
+// href + img + via: a video that lives off YouTube (e.g. a LinkedIn post): its own link, its own cover image, and the
+// platform named on its badge. vertical: a 9:16 video that is not a YouTube Short.
+export type ReelVideo = { id: string; title: string; time: string; short?: boolean; pillar?: boolean; sd?: boolean; bars?: boolean;
+    vertical?: boolean; href?: string; img?: string; via?: string;
+    // edge: the picture's own top and bottom edge colours, filling the frame above and below a wide film that is shown
+    // whole in a taller frame (mixed sets), so the frame reads as one picture
+    edge?: [string, string] };
 export type ReelClient = { name: string; logo: string; videos: ReelVideo[] };
 
-const tall = (v: ReelVideo) => Boolean(v.short || v.pillar);
-const poster = (v: ReelVideo) => `https://i.ytimg.com/vi/${v.id}/${v.short ? "oar2" : v.sd ? "sddefault" : "maxresdefault"}.jpg`;
-const watchUrl = (v: ReelVideo) => (v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`);
+const tall = (v: ReelVideo) => Boolean(v.short || v.pillar || v.vertical);
+const poster = (v: ReelVideo) => v.img ?? `https://i.ytimg.com/vi/${v.id}/${v.short ? "oar2" : v.sd ? "sddefault" : "maxresdefault"}.jpg`;
+const watchUrl = (v: ReelVideo) => v.href ?? (v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`);
 const STEP_MS = 7000;
 
 function Clip({ v, i, onPlay }: { v: ReelVideo; i: number; onPlay: () => void }) {
     return (
         <figure className={`br-clip${tall(v) ? " br-clip--short" : ""}${v.pillar ? " br-clip--pillar" : ""}`} style={{ ["--i" as string]: i } as React.CSSProperties}>
-            <div className="br-frame">
-                <a className="br-cover" href={watchUrl(v)} target="_blank" rel="noopener noreferrer" onClick={onPlay} aria-label={`Watch ${v.title} on YouTube`}>
+            <div className="br-frame" style={v.edge ? ({ ["--edge-top" as string]: v.edge[0], ["--edge-bot" as string]: v.edge[1] } as React.CSSProperties) : undefined}>
+                <a className="br-cover" href={watchUrl(v)} target="_blank" rel="noopener noreferrer" onClick={onPlay} aria-label={`Watch ${v.title} on ${v.via ?? "YouTube"}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img className={`br-img${v.bars ? " br-img--bars" : ""}`} src={poster(v)} alt="" loading="lazy" decoding="async" />
                     <span className="br-badges" aria-hidden>
                         {v.short && <span className="br-badge br-badge--short">Short</span>}
+                        {v.via === "LinkedIn" && <span className="br-badge br-badge--li">LinkedIn</span>}
                         <span className="br-badge">{v.time}</span>
                     </span>
                 </a>

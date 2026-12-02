@@ -10,6 +10,7 @@ import Image from "next/image";
 import { Button as StatefulButton } from "@/components/ui/stateful-button";
 import { SuccessModal } from "@/components/ui/SuccessModal";
 import { OfficeCards } from "@/components/contact/OfficeCards";
+import { TopicCards } from "@/components/contact/TopicCards";
 import "./contact.css";
 
 
@@ -97,75 +98,36 @@ export default function ContactPage() {
                 />
 
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                    <div className="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16 max-w-7xl mx-auto">
+                    <div className="flex flex-col-reverse lg:flex-row items-center lg:items-stretch gap-12 lg:gap-16 max-w-7xl mx-auto">
 
                         {/* Left Column: Creative Info — centered on mobile */}
-                        <div className="flex-1 w-full space-y-8 text-center lg:text-left">
+                        <div className="flex-1 w-full space-y-8 lg:space-y-0 lg:flex lg:flex-col lg:gap-8 text-center lg:text-left">
                             {/* Heading with gradient accent */}
                             <motion.div
                                 initial={{ opacity: 0, y: 30 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.7 }}
                             >
+                                {/* the homepage label pill (sentence case), 2 Dec */}
                                 <motion.span
                                     initial={{ opacity: 0, x: -10 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ delay: 0.2 }}
-                                    className="inline-block text-sm font-bold uppercase tracking-[0.25em] text-purple-500 mb-4"
+                                    className="inline-flex items-center px-4 py-2 rounded-full mb-4 text-[13px] font-semibold"
+                                    style={{ background: "#EAE0FB", color: "#5B299D" }}
                                 >
-                                    Get In Touch
+                                    Get in touch
                                 </motion.span>
-                                <h2 className="text-5xl md:text-6xl font-bold tracking-tight leading-[1.05]">
-                                    <span className="text-neutral-900">Ready to Get Your</span>
+                                {/* the site's one section-heading style (cm-h2), accent words in solid brand purple, 2 Dec */}
+                                <h2 className="cm-h2 font-serif">
+                                    Ready to Get Your
                                     <br />
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-violet-500 to-purple-400">
-                                        Brand Noticed?
-                                    </span>
+                                    <span className="text-[#5B299D]">Brand Noticed?</span>
                                 </h2>
                             </motion.div>
 
-                            {/* Conversation Topics — Animated Cards */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                {[
-                                    { icon: "💰", label: "Invest with Us", desc: "Back stories that scale", from: "#7C3AED", to: "#8B5CF6", soft: "#EDE9FE" },
-                                    { icon: "🎬", label: "Make a Film", desc: "Stories worth telling", from: "#DB2777", to: "#EC4899", soft: "#FCE7F3" },
-                                    { icon: "🤝", label: "Grow Your Brand", desc: "Let's get you noticed", from: "#F59E0B", to: "#F97316", soft: "#FEF3C7" },
-                                    { icon: "🌟", label: "Join the Team", desc: "Become part of the story", from: "#0D9488", to: "#14B8A6", soft: "#CCFBF1" },
-                                ].map((item, idx) => (
-                                    <motion.div
-                                        key={idx}
-                                        initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                                        transition={{ delay: 0.3 + idx * 0.1, duration: 0.5 }}
-                                        whileHover={{ y: -6 }}
-                                        className="group relative bg-white rounded-2xl p-6 transition-all duration-300 cursor-default overflow-hidden"
-                                        style={{ boxShadow: "0 6px 24px rgba(75, 29, 149, 0.08)" }}
-                                    >
-                                        {/* Gradient accent along the top */}
-                                        <div
-                                            className="absolute top-0 left-0 right-0 h-[4px]"
-                                            style={{ background: `linear-gradient(90deg, ${item.from}, ${item.to})` }}
-                                        />
-                                        {/* Soft corner glow */}
-                                        <div
-                                            className="absolute -top-12 -right-12 w-28 h-28 rounded-full blur-2xl opacity-[0.12] group-hover:opacity-[0.25] transition-opacity duration-500 pointer-events-none"
-                                            style={{ background: item.from }}
-                                        />
-                                        <div className="relative z-10 flex items-start gap-4 justify-center lg:justify-start text-left">
-                                            <span
-                                                className="flex items-center justify-center w-12 h-12 rounded-xl text-2xl shrink-0 group-hover:scale-110 transition-transform duration-300"
-                                                style={{ background: item.soft }}
-                                            >
-                                                {item.icon}
-                                            </span>
-                                            <div>
-                                                <h3 className="font-bold text-neutral-900 text-[15px]">{item.label}</h3>
-                                                <p className="text-[12.5px] text-neutral-400 mt-1 font-medium leading-relaxed">{item.desc}</p>
-                                            </div>
-                                        </div>
-                                    </motion.div>
-                                ))}
-                            </div>
+                            {/* the four conversation topics: equal cards, one-line text, filling the column so it ends level with the form (2 Dec) */}
+                            <div className="lg:flex-1 lg:flex lg:flex-col"><TopicCards /></div>
                         </div>
 
                         {/* Right Column: Contact Form */}

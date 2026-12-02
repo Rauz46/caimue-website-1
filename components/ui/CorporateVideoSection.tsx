@@ -12,9 +12,13 @@ import { HandDrawnScribbles } from "@/components/effects/HandDrawnScribbles";
 //   Piqual, Talentou, Prodeia: their own TeqDots videos; Hael: ADS-369 ("in association with Hael" on every part);
 //   Nuivio: the Sapphire office dance (Nuivio Ventures banner). The Talentou recruiter Short (Nuivio and Ignitho
 //   TAs, dCnnjCj-FYo) is left out: each brand's set is all wide or all vertical so every tab has the same layout.
+//   Ignitho (2 Dec, from the owner): its "Build Your Career at Ignitho" YouTube film and two vertical LinkedIn videos
+//   from Ignitho India (hiring, Academy), linked to the posts, covers saved in public/stock/brands. (The Diwali video
+//   was dropped: a fourth video made the row shorter than the other tabs.)
+//   XIME (2 Dec, owner): Live a Little is XIME's film.
 // Brands with fewer than three are filled with our own short films (regular YouTube videos, not Shorts), spread
 // evenly, until their own work is picked. Brands with real work come first. `short` = a vertical YouTube Short;
-// `pillar` = vertical footage in a wide upload. Each video links out to YouTube.
+// `pillar` = vertical footage in a wide upload. Each video links out to YouTube, or to `href` with its `via` platform.
 const L = "/logos/loglos/";
 const clients: ReelClient[] = [
     { name: "Piqual", logo: L + "piqual.png", videos: [
@@ -39,23 +43,20 @@ const clients: ReelClient[] = [
     ] },
     { name: "Nuivio", logo: L + "Nuivio.png", videos: [
         { id: "kszHFu3Wim4", time: "2:10", title: "Sapphire — Office Dance with the Nuivio Team" },
-        { id: "UbEN3ahOKcI", time: "6:14", title: "Live a Little — Tamil Short Film" },
         { id: "ox-2YjzdJyQ", time: "2:48", title: "Vishudha Sakshi — Dance Promo" },
+        { id: "iZSvDugISwQ", time: "28:13", title: "Malsya Mandooka Mahamaham" },
     ] },
     { name: "Ignitho", logo: L + "Ignitho-Updated-Logo.png", videos: [
-        { id: "Pe8biXXpr-E", time: "2:04", title: "Bon Voyage — 2 Minute Short Film" },
-        { id: "2GWPbwlp6Zg", time: "19:48", title: "Harinarayana Kudu Charitham — Malayalam Short Film" },
-        { id: "HNuzC1NWkJM", time: "0:41", title: "Malsya Mandooka Mahamaham — Teaser" },
-    ] },
-    { name: "Aventei", logo: L + "aventei.png", videos: [
-        { id: "fTufgPiERdA", time: "21:44", title: "Smile! — Malayalam Short Film" },
-        { id: "4TqM80r_UsQ", time: "2:06", title: "Inside Out — 2 Minute Short Film" },
-        { id: "kUKakLYvcDQ", time: "32:55", title: "Nadha Nee Varum Kaalocha Kelkuvaan" },
+        { id: "QYfWhOL3hU4", time: "1:34", title: "Build Your Career at Ignitho — Igniting Thought", edge: ["#1C024C", "#09022E"] },
+        { id: "li-ignitho-hiring", time: "0:30", title: "We're Hiring Engineering Freshers", vertical: true, via: "LinkedIn",
+            href: "https://lnkd.in/p/d-5DSwKA", img: "/stock/brands/ignitho-hiring.webp" },
+        { id: "li-ignitho-academy", time: "0:35", title: "Ignitho Academy Is Open", vertical: true, via: "LinkedIn",
+            href: "https://lnkd.in/p/daY9FqGg", img: "/stock/brands/ignitho-academy.webp" },
     ] },
     { name: "XIME", logo: L + "xime.png", videos: [
+        { id: "UbEN3ahOKcI", time: "6:14", title: "Live a Little — Tamil Short Film" },
         { id: "gReRs-8_evY", time: "15:13", title: "Vishudha Sakshi — Malayalam Short Film" },
         { id: "8oB4Golm4wQ", time: "11:28", title: "Welcome Home — Malayalam Short Film" },
-        { id: "iZSvDugISwQ", time: "28:13", title: "Malsya Mandooka Mahamaham" },
     ] },
 ];
 
