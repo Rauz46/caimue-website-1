@@ -1,0 +1,172 @@
+/* For Brands process (.bp-*, .sc-*), loaded by BrandProcess.tsx — version 10: five stage cards (owner, 3 Dec: the
+   scenes hung loose without a frame). The homepage card language: white card, 24px corners, soft purple shadow, a 4px
+   lift on hover. Top: a "screen" panel in the stage's light brand tint with a soft corner disc, where the stage's
+   motion-graphics scene plays (all five together, a 4s loop, 0.35s apart). Under it: the stage name and its line. */
+.bp{ --cycle:4s; list-style:none; margin:0 auto; padding:0; max-width:1280px; display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.bp-stage{ --tint:#F1EAFC; --disc:#E4D6FA; width:calc((100% - 80px) / 5); display:flex; flex-direction:column; padding:12px 12px 26px; border-radius:24px; background:#fff;
+  box-shadow:0 22px 44px -30px rgba(46,16,101,.45), 0 1px 3px rgba(46,16,101,.06); transition:translate .3s cubic-bezier(.23,1,.32,1); }
+.bp-stage:hover{ translate:0 -4px; }
+.bp--4{ max-width:1180px; }
+.bp--4 .bp-stage{ width:calc((100% - 60px) / 4); }
+/* even text (owner, 3 Dec): the four artist titles get a two-line slot, one-line titles centred in it, so every
+   description starts on the same line across the row */
+.bp--4 .bp-word{ min-height:2.1em; display:flex; align-items:center; justify-content:center; }
+.bp-stage--1{ --tint:#FDEDEE; --disc:#FAD9DB; }
+.bp-stage--2{ --tint:#FFF1E6; --disc:#FFE0C7; }
+.bp-stage--3{ --tint:#F3EEFC; --disc:#E6DBFA; }
+.bp-stage--4{ --tint:#EEE7FA; --disc:#DED0F5; }
+
+/* the screen: the stage's tint, a soft disc low in the corner, the scene centred */
+.bp-screen{ position:relative; isolation:isolate; overflow:hidden; display:grid; place-items:center; aspect-ratio:5 / 4; padding:8%; border-radius:16px; background:var(--tint); }
+.bp-screen::before{ content:""; position:absolute; z-index:-1; right:-22%; bottom:-34%; width:70%; aspect-ratio:1; border-radius:50%; background:var(--disc); }
+.sc{ display:block; width:100%; height:auto; aspect-ratio:320 / 250; overflow:visible; }
+.sc *{ transform-box:fill-box; }
+.sc-rec-t{ font-family:var(--font-body), system-ui, sans-serif; font-size:20px; font-weight:800; letter-spacing:.04em; }
+
+.bp-copy{ padding:20px 10px 0; text-align:center; }
+.bp-word{ margin:0 !important; font-family:var(--font-heading) !important; font-size:clamp(1.6rem, 1rem + .9vw, 2.1rem) !important; font-weight:800 !important;
+  line-height:1.05 !important; letter-spacing:-.03em !important; color:#3B1A7A !important; }
+.bp-line{ margin:10px auto 0; max-width:24ch; font-size:15px; line-height:1.55; color:#5A4F6B; text-wrap:balance; }
+
+@media (prefers-reduced-motion: no-preference){
+  .bp.is-live .sc *{ animation-duration:var(--cycle); animation-iteration-count:infinite; animation-fill-mode:both;
+    --d:calc(var(--i) * -.35s); animation-delay:var(--d); } /* negative: every scene starts already playing, none waits blank */
+
+  /* objects pop in, hold, clear at the loop's end */
+  .sc-pop{ transform-origin:center; }
+  .bp.is-live .sc-pop{ animation-name:sc-pop; animation-timing-function:cubic-bezier(.34,1.45,.64,1); }
+  .bp.is-live .sc-pop--late{ animation-name:sc-pop-late; }
+  @keyframes sc-pop{ 0%{ scale:.8; opacity:0; } 6%{ scale:1.05; opacity:1; } 10%{ scale:1; } 92%{ scale:1; opacity:1; } 99%,100%{ scale:.94; opacity:0; } }
+  @keyframes sc-pop-late{ 0%,14%{ scale:.7; opacity:0; } 23%{ scale:1.06; opacity:1; } 28%{ scale:1; } 88%{ scale:1; opacity:1; } 97%,100%{ scale:.94; opacity:0; } }
+
+  /* Brief: typing dots */
+  .bp.is-live .sc-dot{ animation-name:sc-type; animation-timing-function:cubic-bezier(.45,0,.55,1); }
+  .bp.is-live .sc-dot--2{ animation-delay:calc(var(--d) + .12s); }
+  .bp.is-live .sc-dot--3{ animation-delay:calc(var(--d) + .24s); }
+  @keyframes sc-type{ 0%,10%,20%,30%,40%,50%,60%,100%{ translate:0 0; } 15%,35%,55%{ translate:0 -11px; } }
+
+  /* lines writing themselves, one after another */
+  .sc-write{ stroke-dasharray:1; }
+  .bp.is-live .sc-write{ animation-timing-function:cubic-bezier(.65,0,.35,1); }
+  .bp.is-live .sc-w1{ animation-name:sc-w1; } .bp.is-live .sc-w2{ animation-name:sc-w2; }
+  .bp.is-live .sc-w3{ animation-name:sc-w3; } .bp.is-live .sc-w4{ animation-name:sc-w4; }
+  @keyframes sc-w1{ 0%,12%{ stroke-dashoffset:1; } 24%,100%{ stroke-dashoffset:0; } }
+  @keyframes sc-w2{ 0%,22%{ stroke-dashoffset:1; } 34%,100%{ stroke-dashoffset:0; } }
+  @keyframes sc-w3{ 0%,32%{ stroke-dashoffset:1; } 44%,100%{ stroke-dashoffset:0; } }
+  @keyframes sc-w4{ 0%,42%{ stroke-dashoffset:1; } 50%,100%{ stroke-dashoffset:0; } }
+  /* the reply bubble writes after it pops in */
+  .bp.is-live .sc-pop--late .sc-w1{ animation-name:sc-w3; } .bp.is-live .sc-pop--late .sc-w2{ animation-name:sc-w4; }
+
+  /* Story: storyboard frames slide in beside the page */
+  .bp.is-live .sc-slide{ animation-name:sc-slide1; animation-timing-function:cubic-bezier(.23,1,.32,1); }
+  .bp.is-live .sc-slide--2{ animation-name:sc-slide2; } .bp.is-live .sc-slide--3{ animation-name:sc-slide3; }
+  @keyframes sc-slide1{ 0%,14%{ translate:-50px 0; opacity:0; } 26%{ translate:0 0; opacity:1; } 88%{ opacity:1; } 97%,100%{ translate:0 0; opacity:0; } }
+  @keyframes sc-slide2{ 0%,24%{ translate:-50px 0; opacity:0; } 36%{ translate:0 0; opacity:1; } 88%{ opacity:1; } 97%,100%{ translate:0 0; opacity:0; } }
+  @keyframes sc-slide3{ 0%,34%{ translate:-50px 0; opacity:0; } 46%{ translate:0 0; opacity:1; } 88%{ opacity:1; } 97%,100%{ translate:0 0; opacity:0; } }
+
+  /* Shoot: viewfinder closes in, REC blinks, the clapper snaps twice */
+  .sc-frame{ transform-box:view-box; transform-origin:240px 160px; }
+  .bp.is-live .sc-frame{ animation-name:sc-frame; animation-timing-function:cubic-bezier(.23,1,.32,1); }
+  @keyframes sc-frame{ 0%{ scale:1.15; opacity:0; } 12%{ scale:1; opacity:1; } 88%{ opacity:1; } 97%,100%{ scale:1; opacity:0; } }
+  .bp.is-live .sc-rec{ animation-name:sc-rec; animation-timing-function:steps(1, end); }
+  @keyframes sc-rec{ 0%{ opacity:0; } 10%,30%,50%,70%{ opacity:1; } 20%,40%,60%,80%{ opacity:.15; } 90%{ opacity:1; } 97%,100%{ opacity:0; } }
+  .sc-arm{ transform-box:view-box; transform-origin:152px 122px; }
+  .bp.is-live .sc-arm{ animation-name:sc-clap; }
+  @keyframes sc-clap{
+    0%,14%{ rotate:-30deg; animation-timing-function:cubic-bezier(.55,0,1,.45); }
+    22%{ rotate:0deg; animation-timing-function:ease-out; } 26%{ rotate:-6deg; } 30%{ rotate:0deg; animation-timing-function:cubic-bezier(.23,1,.32,1); }
+    42%{ rotate:-30deg; } 48%{ rotate:-30deg; animation-timing-function:cubic-bezier(.55,0,1,.45); }
+    56%{ rotate:0deg; animation-timing-function:ease-out; } 60%{ rotate:-6deg; } 64%,90%{ rotate:0deg; } 100%{ rotate:-30deg; }
+  }
+
+  /* Release: chips slide out of the phone, the play button pulses, hearts float up */
+  .bp.is-live .sc-chip--l{ animation-name:sc-chip-l; animation-timing-function:cubic-bezier(.23,1,.32,1); }
+  .bp.is-live .sc-chip--r{ animation-name:sc-chip-r; animation-timing-function:cubic-bezier(.23,1,.32,1); }
+  @keyframes sc-chip-l{ 0%,14%{ translate:70px 30px; opacity:0; scale:.6; } 28%{ translate:0 0; opacity:1; scale:1; } 88%{ opacity:1; } 97%,100%{ translate:0 0; opacity:0; } }
+  @keyframes sc-chip-r{ 0%,24%{ translate:-70px -20px; opacity:0; scale:.6; } 38%{ translate:0 0; opacity:1; scale:1; } 88%{ opacity:1; } 97%,100%{ translate:0 0; opacity:0; } }
+  .sc-play{ transform-origin:center; }
+  .bp.is-live .sc-play{ animation-name:sc-pulse; animation-timing-function:cubic-bezier(.45,0,.55,1); }
+  @keyframes sc-pulse{ 0%,12%,22%,32%,42%,52%,100%{ scale:1; } 17%,37%,57%{ scale:1.3; } }
+  /* the video's progress bar fills while it plays */
+  .sc-progress{ transform-origin:0% 50%; }
+  .bp.is-live .sc-progress{ animation-name:sc-progress; animation-timing-function:linear; }
+  @keyframes sc-progress{ 0%,8%{ scale:0 1; } 88%{ scale:1 1; } 100%{ scale:1 1; } }
+  .sc-heart{ transform-origin:center; opacity:0; }
+  .bp.is-live .sc-heart{ animation-name:sc-heart; animation-timing-function:cubic-bezier(.23,1,.32,1); animation-delay:calc(var(--d) + .7s); }
+  .bp.is-live .sc-heart--2{ animation-delay:calc(var(--d) + 1.2s); }
+  .bp.is-live .sc-heart--3{ animation-delay:calc(var(--d) + 1.7s); }
+  @keyframes sc-heart{ 0%{ opacity:0; translate:0 10px; scale:.4; } 6%{ opacity:1; scale:1.15; } 10%{ scale:1; } 40%{ opacity:0; translate:-12px -90px; } 100%{ opacity:0; translate:-12px -90px; } }
+
+  /* For Artists — Send Your Work: the paper plane leaves after the send button pops */
+  .sc-plane{ transform-origin:center; opacity:0; }
+  .bp.is-live .sc-plane{ animation-name:sc-plane; animation-timing-function:cubic-bezier(.55,0,.45,1); }
+  @keyframes sc-plane{ 0%,40%{ opacity:0; translate:0 0; scale:.7; rotate:0deg; } 46%{ opacity:1; scale:1; } 72%{ opacity:1; translate:96px -128px; rotate:-12deg; } 80%,100%{ opacity:0; translate:120px -150px; rotate:-14deg; } }
+  /* We Meet: the call rings — the button shakes, rings ripple out */
+  .sc-call{ transform-origin:center; }
+  .bp.is-live .sc-call{ animation-name:sc-call; animation-timing-function:ease-in-out; }
+  @keyframes sc-call{ 0%,30%{ scale:0; opacity:0; rotate:0deg; } 36%{ scale:1.1; opacity:1; } 40%{ scale:1; rotate:0deg; }
+    43%{ rotate:-14deg; } 46%{ rotate:12deg; } 49%{ rotate:-10deg; } 52%{ rotate:8deg; } 55%{ rotate:0deg; }
+    65%{ rotate:0deg; } 68%{ rotate:-14deg; } 71%{ rotate:12deg; } 74%{ rotate:-8deg; } 77%,90%{ rotate:0deg; scale:1; opacity:1; } 97%,100%{ scale:.9; opacity:0; } }
+  .sc-ring{ transform-origin:center; opacity:0; }
+  .bp.is-live .sc-ring{ animation-name:sc-ring; animation-timing-function:cubic-bezier(.23,1,.32,1); }
+  .bp.is-live .sc-ring--2{ animation-delay:calc(var(--d) + .5s); }
+  @keyframes sc-ring{ 0%,38%{ opacity:0; scale:1; } 40%{ opacity:.7; scale:1; } 58%{ opacity:0; scale:1.9; } 62%{ opacity:.7; scale:1; } 80%,100%{ opacity:0; scale:1.9; } }
+  /* We Make Something Small: the clapper on the phone screen snaps (its own hinge) */
+  .sc-arm--phone{ transform-origin:210px 125px; }
+  /* You Grow With Us: the cinema screen grows out of the path from the phone */
+  .sc-grow{ transform-origin:0% 100%; }
+  .bp.is-live .sc-grow{ animation-name:sc-grow; animation-timing-function:cubic-bezier(.34,1.3,.64,1); }
+  @keyframes sc-grow{ 0%,32%{ scale:.22; opacity:0; } 36%{ opacity:1; } 48%{ scale:1; } 90%{ scale:1; opacity:1; } 97%,100%{ scale:1; opacity:0; } }
+
+  /* Report: bars grow in turn, the trend arrow draws */
+  .sc-bar{ transform-origin:50% 100%; }
+  .bp.is-live .sc-bar{ animation-name:sc-grow1; animation-timing-function:cubic-bezier(.34,1.3,.64,1); }
+  .bp.is-live .sc-bar--2{ animation-name:sc-grow2; } .bp.is-live .sc-bar--3{ animation-name:sc-grow3; } .bp.is-live .sc-bar--4{ animation-name:sc-grow4; }
+  @keyframes sc-grow1{ 0%,4%{ scale:1 .14; } 16%,88%{ scale:1 1; } 100%{ scale:1 .14; } }
+  @keyframes sc-grow2{ 0%,10%{ scale:1 .14; } 22%,88%{ scale:1 1; } 100%{ scale:1 .14; } }
+  @keyframes sc-grow3{ 0%,16%{ scale:1 .14; } 28%,88%{ scale:1 1; } 100%{ scale:1 .14; } }
+  @keyframes sc-grow4{ 0%,22%{ scale:1 .14; } 34%,88%{ scale:1 1; } 100%{ scale:1 .14; } }
+  .sc-trend{ stroke-dasharray:1; }
+  .bp.is-live .sc-trend{ animation-name:sc-trend; animation-timing-function:cubic-bezier(.65,0,.35,1); }
+  @keyframes sc-trend{ 0%,36%{ stroke-dashoffset:1; opacity:1; } 56%,86%{ stroke-dashoffset:0; opacity:1; } 94%,100%{ stroke-dashoffset:0; opacity:0; } }
+}
+
+/* small laptops and tablets: three, then two centred */
+@media (max-width:1199px){
+  .bp{ max-width:860px; }
+  .bp-stage{ width:calc((100% - 40px) / 3); }
+}
+/* four stages: two by two below 1200px */
+@media (max-width:1199px){
+  .bp--4{ max-width:720px; }
+  .bp--4 .bp-stage{ width:calc((100% - 20px) / 2); }
+}
+/* phones: compact horizontal cards, all five stacked: the screen on the left, the name and line on the right */
+@media (max-width:719px){
+  .bp{ flex-direction:column; flex-wrap:nowrap; gap:12px; max-width:480px; }
+  .bp-stage{ width:100%; flex-direction:row; align-items:center; gap:4px; padding:10px; border-radius:22px; }
+  .bp--4 .bp-stage{ width:100%; }
+  /* even cards: every card as tall as the tallest, content centred; titles back to their natural height */
+  .bp{ display:grid; grid-auto-rows:1fr; }
+  .bp-stage:hover{ translate:none; }
+  .bp-screen{ flex:0 0 44%; aspect-ratio:10 / 9; padding:4%; border-radius:15px; }
+  .bp-copy{ flex:1; min-width:0; padding:4px 10px 4px 14px; text-align:left; }
+  .bp-word{ font-size:1.6rem !important; }
+  .bp-line{ margin:6px 0 0; max-width:none; font-size:14px; line-height:1.5; text-wrap:pretty; }
+}
+@media (prefers-reduced-motion: reduce){ .bp-stage{ transition:none; } }
+
+/* on a white section (For Artists) the white card would vanish: a very light lilac card instead */
+.au-section--white .bp-stage{ background:#F8F4FF; box-shadow:0 22px 44px -32px rgba(46,16,101,.4), inset 0 0 0 1px rgba(91,41,157,.07); }
+.au-section--white .bp-screen{ background:#fff; }
+
+/* For Artists (four stages) on phones: the same vertical card as on desktop — screen on top, title and line under it —
+   just stacked (owner, 3 Dec: the cards must not change shape on mobile) */
+@media (max-width:719px){
+  .bp.bp--4{ display:flex; flex-direction:column; gap:16px; max-width:400px; }
+  .bp--4 .bp-stage{ flex-direction:column; align-items:stretch; gap:0; padding:12px 12px 26px; border-radius:24px; }
+  .bp--4 .bp-screen{ flex:none; aspect-ratio:5 / 4; padding:8%; border-radius:16px; }
+  .bp--4 .bp-copy{ padding:20px 10px 0; text-align:center; }
+  .bp--4 .bp-word{ min-height:0; display:block; font-size:1.75rem !important; text-wrap:balance; }
+  .bp--4 .bp-line{ margin:10px auto 0; max-width:26ch; font-size:15px; text-wrap:balance; }
+}

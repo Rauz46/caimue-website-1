@@ -1,4 +1,4 @@
-import { ArrowRight, Instagram, Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import type { Channel } from "@/components/ui/PlatformsSection";
 import "./format-flip.css";
 
@@ -38,6 +38,18 @@ export function FormatFlip({ formats, channels, title, text }: { formats: FfForm
             {/* the channels: die-cut logo stickers on one baseline, each with its words and links ("Coming soon" in the link row
                 for a channel not yet live; the language line removed, 2 Dec).
                 Still; on hover a sticker straightens and lifts a little */}
+            {/* Instagram's official glyph colours, defined once for every Instagram icon below */}
+            <svg width="0" height="0" className="absolute" aria-hidden focusable="false">
+                <defs>
+                    <radialGradient id="ff-ig" cx="0.3" cy="1.07" r="1.5" gradientUnits="objectBoundingBox">
+                        <stop offset="0" stopColor="#FDF497" />
+                        <stop offset=".05" stopColor="#FDF497" />
+                        <stop offset=".45" stopColor="#FD5949" />
+                        <stop offset=".6" stopColor="#D6249F" />
+                        <stop offset=".9" stopColor="#285AEB" />
+                    </radialGradient>
+                </defs>
+            </svg>
             <ul className="ff-chs" aria-label="Our channels">
                 {channels.map((c) => (
                     <li key={c.name} className="ff-ch">
@@ -58,12 +70,20 @@ export function FormatFlip({ formats, channels, title, text }: { formats: FfForm
                             <div className="ff-ch__links"><span className="ff-ch__soon">Coming soon</span></div>
                         ) : (
                             <div className="ff-ch__links">
-                                <a className="ff-ch__go" href={c.youtube} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} on YouTube`}>
-                                    <span aria-hidden><Play size={9} fill="currentColor" strokeWidth={0} /></span> YouTube
+                                {/* the platforms' own marks, unaltered (YouTube and Instagram brand guidelines), in round icon buttons */}
+                                <a className="ff-ch__ic" href={c.youtube} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} on YouTube`} title="YouTube">
+                                    <svg width="20" height="14" viewBox="0 0 28 20" aria-hidden>
+                                        <path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z" />
+                                        <path fill="#fff" d="M11.2 14.3 18.5 10l-7.3-4.3v8.6Z" />
+                                    </svg>
                                 </a>
                                 {c.instagram && (
-                                    <a className="ff-ch__go ff-ch__go--ig" href={c.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} on Instagram`}>
-                                        <span aria-hidden><Instagram size={11} strokeWidth={2.4} /></span> Instagram
+                                    <a className="ff-ch__ic" href={c.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${c.name} on Instagram`} title="Instagram">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="url(#ff-ig)" aria-hidden>
+                                            <rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.6" strokeWidth="2.2" />
+                                            <circle cx="12" cy="12" r="4.6" strokeWidth="2.2" />
+                                            <circle cx="17.6" cy="6.4" r="1.35" fill="url(#ff-ig)" stroke="none" />
+                                        </svg>
                                     </a>
                                 )}
                             </div>

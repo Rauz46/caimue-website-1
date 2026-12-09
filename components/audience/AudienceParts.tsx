@@ -81,6 +81,7 @@ export function AudienceCard({
     text,
     listLabel,
     list,
+    person,
 }: {
     tone: "purple" | "pink" | "orange" | "yellow";
     icon: React.ReactNode;
@@ -88,9 +89,11 @@ export function AudienceCard({
     text: string;
     listLabel?: string;
     list?: string[];
+    /** a person cut-out rising from the card's foot, as on the homepage cards (For Artists, 3 Dec 2026) */
+    person?: { src: string; alt: string; wide?: boolean };
 }) {
     return (
-        <article className={`lc lc--${tone} lc--plain`}>
+        <article className={`lc lc--${tone}${person ? " au-card--person" : " lc--plain"}`}>
             <div className="lc-head">
                 <h3 className="lc-title">{title}</h3>
                 <span className="lc-badge" aria-hidden="true">{icon}</span>
@@ -105,6 +108,12 @@ export function AudienceCard({
                         ))}
                     </ul>
                 </>
+            )}
+            {person && (
+                <div className="lc-visual au-person">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className={`lc-cut${person.wide ? " lc-cut--wide" : ""}`} src={person.src} alt={person.alt} loading="lazy" decoding="async" />
+                </div>
             )}
         </article>
     );

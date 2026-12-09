@@ -62,16 +62,16 @@ a.ff-ch__stk:focus-visible{ outline:2px solid #1B0B3A; outline-offset:6px; borde
 .ff-ch__lang{ margin-top:18px; font-size:13px; font-weight:700; color:#6B2BE5; }
 /* three even lines for every channel: the width follows the text's own length (--chars, set inline); balance evens the lines */
 .ff-ch__text{ margin-top:18px; width:calc(var(--chars, 84) * 1ch / 2.55); max-width:100%; font-size:14.5px; line-height:1.55; color:#4A3F5C; text-wrap:balance; }
-.ff-ch__links{ display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px; margin-top:12px; }
-.ff-ch__links .ff-ch__go{ margin-top:0; }
-/* a channel not yet live: "Coming soon" sits in the link row, on the same line as the others' links */
-.ff-ch__soon{ display:inline-flex; align-items:center; height:18px; font-size:13.5px; font-weight:700; color:#6B2BE5; }
-.ff-ch__go{ display:inline-flex; align-items:center; gap:7px; margin-top:12px; font-size:13.5px; font-weight:700; color:#1B0B3A; text-decoration:none; transition: opacity .25s ease; }
-.ff-ch__go span{ display:grid; place-items:center; width:18px; height:18px; border-radius:50%; background:#FF0000; color:#fff; padding-left:1px; }
-/* Instagram's brand mark colour; flat, one colour, like the YouTube red */
-.ff-ch__go--ig span{ background:#E1306C; padding-left:0; }
-.ff-ch__go:hover{ opacity:.7; }
-.ff-ch__go:focus-visible{ outline:2px solid #1B0B3A; outline-offset:3px; border-radius:4px; }
+.ff-ch__links{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:14px; }
+/* the platform icons (3 Dec): round white buttons with a hairline, each platform's own mark inside */
+.ff-ch__ic{ display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:#fff; border:1px solid #E7DDF5;
+  box-shadow:0 4px 10px -6px rgba(46,16,101,.25); transition: border-color .25s ease, background-color .25s ease, scale .16s ease-out; }
+.ff-ch__ic:hover{ border-color:#CDB8EE; background:#FAF7FF; }
+.ff-ch__ic:active{ scale:.97; }
+.ff-ch__ic:focus-visible{ outline:2px solid #1B0B3A; outline-offset:3px; }
+.ff-ch__ic svg{ display:block; }
+/* a channel not yet live: "Coming soon" sits in the link row, on the same line as the others' icons */
+.ff-ch__soon{ display:inline-flex; align-items:center; height:40px; font-size:13.5px; font-weight:700; color:#6B2BE5; }
 
 @media (max-width:1023px){
   .ff-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
@@ -84,12 +84,11 @@ a.ff-ch__stk:focus-visible{ outline:2px solid #1B0B3A; outline-offset:6px; borde
   .ff-grid::-webkit-scrollbar{ display:none; }
   .ff-card{ flex:0 0 78%; scroll-snap-align:center; }
   .ff-ch{ padding-inline:12px; }
-  .ff-ch__stk{ height:64px; }
-  .ff-ch__stk img{ max-height:46px; }
-  .ff-ch__stk img[data-n="TeqDots"]{ max-height:52px; }
-  .ff-ch__stk img[data-n="Startup Musings"]{ max-height:60px; }
+  .ff-ch__stk{ height:84px; }
+  .ff-ch__stk img{ max-height:60px; }
+  .ff-ch__stk img[data-n="TeqDots"]{ max-height:68px; }
+  .ff-ch__stk img[data-n="Startup Musings"]{ max-height:78px; }
   .ff-ch__text{ font-size:13.5px; }
-  .ff-ch__links{ flex-direction:column; align-items:center; gap:8px; }
 }
 @media (prefers-reduced-motion: reduce){
   .ff-inner, .ff-ch__stk{ transition:none; }
@@ -102,5 +101,9 @@ a.ff-ch__stk:focus-visible{ outline:2px solid #1B0B3A; outline-offset:6px; borde
 @media (max-width:479px){
   .ff-chs{ grid-template-columns:minmax(0, 1fr); row-gap:30px; }
   .ff-ch + .ff-ch{ border-left:0; }
-  .ff-ch__links{ flex-direction:row; gap:4px 18px; }
+  /* one channel per row: the logo has the full width, so it sets as large as on desktop and a little more (owner, 3 Dec) */
+  .ff-ch__stk{ height:104px; }
+  .ff-ch__stk img{ max-height:76px; }
+  .ff-ch__stk img[data-n="TeqDots"]{ max-height:86px; }
+  .ff-ch__stk img[data-n="Startup Musings"]{ max-height:98px; }
 }

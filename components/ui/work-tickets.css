@@ -49,3 +49,17 @@
 /* both tickets: a darker stub with a waist-up portrait standing on its foot, cut by the right edge */
 .tk--red .tk-stub, .tk--purple .tk-stub{ background:rgba(27,11,58,.34); }
 .tk--red .tk-person, .tk--purple .tk-person{ inset:auto 0 0 auto; width:auto; height:84%; object-fit:fill; }
+/* phones (3 Dec): a portrait cannot fill a wide stub (the corner figure left empty space; a cover crop zoomed into
+   mismatched faces). So the stub works like a real ticket stub: "Get In Touch" on the left, the person standing on the
+   right at the stub's full height, uncropped and cut by the right edge as on desktop. Together they fill the strip. */
+@media (max-width:639px){
+  .tk{ --stubh:clamp(176px, 46vw, 240px); }
+  .tk-main{ position:static; overflow:visible; padding-bottom:28px; }
+  .tk-text{ margin-bottom:0; }
+  .tk-btn{ position:absolute; z-index:2; left:24px; bottom:calc(var(--stubh) / 2); translate:0 50%; margin:0; }
+  /* larger and closer (owner: "looks small"): the person stands from just under the tear line and is cropped at the
+     waist by the stub's foot; the right edge cuts the far shoulder, as on desktop */
+  .tk{ --stubh:clamp(196px, 52vw, 270px); }
+  .tk--red .tk-person, .tk--purple .tk-person{ top:14px; right:-30px; bottom:auto; left:auto; width:auto; height:calc(var(--stubh) * 1.3); object-fit:contain; }
+  .tk--purple .tk-person{ right:-14px; } /* the owner cut-out carries a transparent margin */
+}
