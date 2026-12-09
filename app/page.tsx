@@ -1,31 +1,22 @@
-"use client";
+import type { Metadata } from "next";
+import { HomePage } from "@/components/home/HomePage";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ORG, pageLd, pageMeta } from "@/lib/seo";
 
-import { CorporateVideoSection } from "@/components/ui/CorporateVideoSection";
-import { JourneySection } from "@/components/ui/JourneySection";
-import { FormatsSection } from "@/components/ui/FormatsSection";
-import WhoAreYouSection from "@/components/ui/WhoAreYouSection";
-import { ReelHero } from "@/components/ui/ReelHero";
+// The homepage body is a client component (components/home/HomePage.tsx); this server wrapper (4 Dec 2026) gives the
+// route its own metadata, canonical URL and structured data. Nothing on the page changes.
+const DESCRIPTION =
+    "Caimue is a digital entertainment company making micro-series, short films and feature films in Tamil and Malayalam, with new artists in front of the camera and brands that want to be part of the story.";
 
-export default function Home() {
-  return (
-    <>
-      {/* Don't paint until the whole hero is parsed, so the first frame is the finished hero
-          (no half-built hero that then grows). Chromium; other browsers ignore it. React hoists it to <head>. */}
-      <link rel="expect" href="#hero-end" blocking="render" />
-      <ReelHero />
+export const metadata: Metadata = {
+    ...pageMeta({ path: "/", title: "Caimue | Tamil and Malayalam Micro-Series, Short Films and Originals", description: DESCRIPTION, imageAlt: "Caimue: Stories Worth The Scroll" }),
+};
 
-      {/* ==================== TRACK RECORD ==================== */}
-      <JourneySection />
-
-      {/* ==================== WHAT WE MAKE + OUR CHANNELS (merged 25 Nov 2026) ==================== */}
-      <FormatsSection />
-
-      {/* ==================== FOR BRANDS ==================== */}
-      <CorporateVideoSection />
-
-      {/* ==================== WORK WITH US ==================== */}
-      <WhoAreYouSection />
-
-    </>
-  );
+export default function Page() {
+    return (
+        <>
+            <JsonLd data={pageLd({ path: "/", name: "Caimue", description: ORG.description })} />
+            <HomePage />
+        </>
+    );
 }

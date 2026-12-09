@@ -25,15 +25,16 @@ const title = (s: string) => s.split("/").pop()!.replace(/\.[a-z]+$/i, "");
 export function ReelHero() {
     return (
         <section className="hlb">
-            <video className="hlb-reel" autoPlay muted loop playsInline preload="auto" poster="/videos/hero-reel-poster.jpg" aria-hidden>
+            {/* its still frame is a CSS background (reel-hero.css), not a poster attribute: a poster downloads even on
+                phones, where this video is hidden (9 Dec speed pass) */}
+            <video className="hlb-reel" autoPlay muted loop playsInline preload="auto" aria-hidden>
                 {/* the purple grade is baked into the files (no blend layers to composite on every frame).
-                    Full size for desktop screens; phones get a light H.264 file every phone decodes in hardware;
-                    the 1280px one for tablets and small laptops */}
+                    Full size for desktop screens; the 1280px one for tablets and small laptops. Phones show the
+                    reel in a framed card instead (.hlb-screen, 3 Dec), so no source matches there and this one never downloads */}
                 <source src="/videos/hero-reel-1920.webm" type="video/webm" media="(min-width: 1280px)" />
                 <source src="/videos/hero-reel-1920.mp4" type="video/mp4" media="(min-width: 1280px)" />
-                <source src="/videos/hero-reel-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-                <source src="/videos/hero-reel.webm" type="video/webm" />
-                <source src="/videos/hero-reel.mp4" type="video/mp4" />
+                <source src="/videos/hero-reel.webm" type="video/webm" media="(min-width: 768px)" />
+                <source src="/videos/hero-reel.mp4" type="video/mp4" media="(min-width: 768px)" />
             </video>
             <div className="hlb-shade" aria-hidden />
 
@@ -72,11 +73,21 @@ export function ReelHero() {
                         <Link href="/contact" className="hero-btn hero-btn--ghost">Work With Us</Link>
                     </div>
                 </div>
+                {/* phones only (3 Dec): the reel in its own colours, framed like a screen under the text, so the words
+                    lead and the footage is shown clean. Its one source only matches phones, so other screens skip it. */}
+                <div className="hlb-screen" aria-hidden>
+                    {/* the poster is the video's own first frame (9 Dec), so the phone hero shows at once and the
+                        reel starts on the same picture */}
+                    <video autoPlay muted loop playsInline preload="auto" poster="/videos/hero-reel-phone-poster.jpg">
+                        <source src="/videos/hero-reel-phone.mp4" type="video/mp4" media="(max-width: 767px)" />
+                    </video>
+                </div>
                 {/* id="hero-end": the homepage holds its first paint until the hero is parsed */}
                 <ul id="hero-end" className="cm-in cm-in--3 hlb-strip" aria-label="Our films">
-                    {POSTERS.map((p, i) => (
+                    {POSTERS.map((p) => (
                         <li key={p} className="hlb-card">
-                            <Image src={p} alt={`${title(p)} poster`} fill sizes="(max-width: 767px) 40vw, 14vw" className="object-cover" priority={i < 4} />
+                            {/* no priority (9 Dec): the row is hidden on phones, and priority made phones download it anyway */}
+                            <Image src={p} alt={`${title(p)} poster`} fill sizes="(max-width: 767px) 40vw, 14vw" className="object-cover" />
                         </li>
                     ))}
                 </ul>

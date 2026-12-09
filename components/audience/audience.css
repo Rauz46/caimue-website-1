@@ -135,3 +135,16 @@ textarea.au-input{ resize:vertical; min-height:120px; }
 }
 .lc .au-get-label, .lc .au-list, .lc .au-list li{ color:var(--ink) !important; }
 .au-section--white .au-step, .au-section--white .au-perk{ background:#F8F4FF; }
+
+/* For Artists cards with a person (3 Dec 2026): the homepage card's visual — the cut-out rising from the card's foot
+   over the disc and arc — at one fixed height so the four cards line up */
+.au-cards .au-card--person{ padding-bottom:0; }
+/* taller, so each person fills the card's width instead of standing small in the middle (owner, 3 Dec) */
+.au-person{ height:300px; }
+@media (min-width:768px) and (max-width:1199px){ .au-person{ height:360px; } } /* two wide cards a row */
+@media (min-width:1200px){ .au-person{ height:310px; } }
+@media (max-width:767px){ .au-person{ height:320px; } }
+
+/* phones: the text-only cards keep the room the card's disc pair needs, so the last lines never sit on the discs
+   (the .au-cards 34px foot is fine on wider screens, where the row's extra height clears them) */
+@media (max-width:767px){ .au-cards .lc--plain{ padding-bottom:96px; } }

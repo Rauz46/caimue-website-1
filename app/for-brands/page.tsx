@@ -1,16 +1,34 @@
 import type { Metadata } from "next";
-import { Smartphone, Languages, Eye, Clapperboard, Film, Briefcase, MessageCircle, PenLine, Video, Send, ChartColumn } from "lucide-react";
-import { AudienceHero, AudienceSection, SectionHead, Steps, AudienceCard, Faq, LogoStrip } from "@/components/audience/AudienceParts";
+import { Smartphone, Languages, Eye, Clapperboard, Film, Briefcase } from "lucide-react";
+import { AudienceHero, AudienceSection, SectionHead, AudienceCard, Faq, LogoStrip } from "@/components/audience/AudienceParts";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqLd, pageLd, pageMeta, servicesLd } from "@/lib/seo";
+import { BrandProcess } from "@/components/audience/BrandProcess";
 
 // Copy: reference/content/v7-content/Caimue_Film_Website_Copy.docx, "For Brands page" (word for word; headings in Title Case).
 // Left out until confirmed (yellow in the doc): the case cards under Proof and the starting-price note in the FAQ.
-export const metadata: Metadata = {
-    title: "Brand Micro-Series, Brand Films and Corporate Video | Caimue",
-    description:
-        "Caimue writes brands into micro-series and films that audiences choose to watch. Brand vertical series, brand films, integrations and corporate video in Tamil, Malayalam and English.",
-};
+const TITLE = "Brand Micro-Series, Brand Films and Corporate Video | Caimue";
+const DESCRIPTION =
+    "Caimue writes brands into micro-series and films that audiences choose to watch. Brand vertical series, brand films, integrations and corporate video in Tamil, Malayalam and English.";
+
+export const metadata: Metadata = pageMeta({ path: "/for-brands", title: TITLE, description: DESCRIPTION, image: "/og/for-brands.jpg", imageAlt: "Caimue for brands" });
 
 const ICON = { size: 22, strokeWidth: 2 };
+
+// the FAQ and the three services, shared by the page and its structured data (4 Dec 2026)
+const FAQ = [
+    { q: "What does it cost?", a: "It depends on format, episodes and cast. Tell us your budget and we will shape the series to fit it." },
+    { q: "Which languages?", a: "Tamil and Malayalam are our home. We also make English content for founder stories and for US companies." },
+    { q: "Where does it release?", a: "On your handles, on our channels, or both. We plan the release with you." },
+    { q: "Who owns the content?", a: "Work made for your brand is yours. Our originals with your brand inside stay on our channels." },
+    { q: "How long does it take?", a: "A brand micro-series usually takes three to five weeks from brief to first episode. A brand film takes two to three weeks." },
+];
+const SERVICES = [
+    { name: "Brand Micro-Series", description: "An original vertical series set in your brand's world.", includes: ["Concept and scripts", "5 to 10 episodes of 1 to 2 minutes", "Cast and shoot", "Edit, subtitles, thumbnails", "Release on your handles and ours", "Performance report"] },
+    { name: "Brand Films And Integrations", description: "Your brand written into one of our originals, or a short film of its own.", includes: ["Story placement or a 3 to 8 minute film", "Release on Ennitto or Ennamo", "Cut-downs for Reels and Shorts"] },
+    { name: "Corporate And Founder Films", description: "Company films, founder stories and launch videos for India and the US.", includes: ["Script", "Shoot or remote capture", "Edit and motion graphics", "Versions for website, LinkedIn and events"] },
+];
+
 
 const LOGOS = [
     { src: "/logos/loglos/Ignitho-Updated-Logo.png", name: "Ignitho" },
@@ -26,6 +44,7 @@ const LOGOS = [
 export default function ForBrandsPage() {
     return (
         <div className="min-h-screen">
+            <JsonLd data={[...pageLd({ path: "/for-brands", name: TITLE, description: DESCRIPTION, crumbs: [{ name: "For Brands", path: "/for-brands" }] }), faqLd(FAQ), ...servicesLd(SERVICES)]} />
             <AudienceHero
                 title={<>Your Brand, <em>As A Series People Follow</em></>}
             />
@@ -47,27 +66,27 @@ export default function ForBrandsPage() {
             <AudienceSection tone="white">
                 <SectionHead title="Three Ways To Work With Us." />
                 <div className="au-cards au-cards--3">
-                    <AudienceCard tone="purple" icon={<Clapperboard {...ICON} />} title="Brand Micro-Series"
-                        text="An original vertical series set in your brand's world." listLabel="What you get"
-                        list={["Concept and scripts", "5 to 10 episodes of 1 to 2 minutes", "Cast and shoot", "Edit, subtitles, thumbnails", "Release on your handles and ours", "Performance report"]} />
-                    <AudienceCard tone="pink" icon={<Film {...ICON} />} title="Brand Films And Integrations"
-                        text="Your brand written into one of our originals, or a short film of its own." listLabel="What you get"
-                        list={["Story placement or a 3 to 8 minute film", "Release on Ennitto or Ennamo", "Cut-downs for Reels and Shorts"]} />
-                    <AudienceCard tone="orange" icon={<Briefcase {...ICON} />} title="Corporate And Founder Films"
-                        text="Company films, founder stories and launch videos for India and the US." listLabel="What you get"
-                        list={["Script", "Shoot or remote capture", "Edit and motion graphics", "Versions for website, LinkedIn and events"]} />
+                    <AudienceCard tone="purple" icon={<Clapperboard {...ICON} />} title={SERVICES[0].name}
+                        text={SERVICES[0].description} listLabel="What you get"
+                        list={SERVICES[0].includes} />
+                    <AudienceCard tone="pink" icon={<Film {...ICON} />} title={SERVICES[1].name}
+                        text={SERVICES[1].description} listLabel="What you get"
+                        list={SERVICES[1].includes} />
+                    <AudienceCard tone="orange" icon={<Briefcase {...ICON} />} title={SERVICES[2].name}
+                        text={SERVICES[2].description} listLabel="What you get"
+                        list={SERVICES[2].includes} />
                 </div>
             </AudienceSection>
 
             {/* How it works */}
             <AudienceSection tone="tint">
                 <SectionHead title="From Brief To Release In Weeks." />
-                <Steps steps={[
-                    { icon: <MessageCircle {...ICON} />, title: "Brief", text: "One call. Your brand, your audience, what you want people to feel." },
-                    { icon: <PenLine {...ICON} />, title: "Story", text: "We come back with a concept, characters and an episode plan." },
-                    { icon: <Video {...ICON} />, title: "Shoot", text: "Our cast and crew, or yours. AI-first production keeps it fast and lean." },
-                    { icon: <Send {...ICON} />, title: "Release", text: "On your channels and ours, planned episode by episode." },
-                    { icon: <ChartColumn {...ICON} />, title: "Report", text: "Views, watch time, shares and what the audience said." },
+                <BrandProcess steps={[
+                    { photo: "/stock/process/brief.webp", alt: "A woman waving hello on a video call, her notebook open", title: "Brief", text: "One call. Your brand, your audience, what you want people to feel." },
+                    { photo: "/stock/process/story.webp", alt: "Hands going through storyboard pages", title: "Story", text: "We come back with a concept, characters and an episode plan." },
+                    { photo: "/stock/process/shoot.webp", alt: "A clapperboard held up on set", title: "Shoot", text: "Our cast and crew, or yours. AI-first production keeps it fast and lean." },
+                    { photo: "/stock/process/release.webp", alt: "A man on a couch smiling at his phone", title: "Release", text: "On your channels and ours, planned episode by episode." },
+                    { photo: "/stock/process/report.webp", alt: "Two women watching something on a phone together", title: "Report", text: "Views, watch time, shares and what the audience said." },
                 ]} />
             </AudienceSection>
 
@@ -80,13 +99,7 @@ export default function ForBrandsPage() {
             {/* FAQ */}
             <AudienceSection tone="tint">
                 <SectionHead title="Questions Brands Ask." />
-                <Faq items={[
-                    { q: "What does it cost?", a: "It depends on format, episodes and cast. Tell us your budget and we will shape the series to fit it." },
-                    { q: "Which languages?", a: "Tamil and Malayalam are our home. We also make English content for founder stories and for US companies." },
-                    { q: "Where does it release?", a: "On your handles, on our channels, or both. We plan the release with you." },
-                    { q: "Who owns the content?", a: "Work made for your brand is yours. Our originals with your brand inside stay on our channels." },
-                    { q: "How long does it take?", a: "A brand micro-series usually takes three to five weeks from brief to first episode. A brand film takes two to three weeks." },
-                ]} />
+                <Faq items={FAQ} />
             </AudienceSection>
         </div>
     );

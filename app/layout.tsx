@@ -8,6 +8,12 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { SmoothScroll } from "@/components/effects/SmoothScroll";
 import { AnimationGate } from "@/components/effects/AnimationGate";
 import { RevealOnce } from "@/components/effects/RevealOnce";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationLd, websiteLd } from "@/lib/seo";
+import Script from "next/script";
+
+// Google Analytics ID (GTM-XXXXXXX container or G-XXXXXXXXXX measurement ID), set in Vercel; nothing loads without it
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 // Site-wide heading font (23 Nov 2026 trial; was Playfair Display, set in --font-heading in globals.css)
 const urbanist = Urbanist({
@@ -48,7 +54,7 @@ const caveat = Caveat({
 
 const SITE_TITLE = "Caimue | Tamil and Malayalam Micro-Series, Short Films and Originals";
 const SITE_DESCRIPTION = "Caimue is a digital entertainment company making micro-series, short films and feature films in Tamil and Malayalam, and story-led video for brands.";
-const SHARE_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "Caimue: Tamil and Malayalam micro-series, short films and originals" };
+const SHARE_IMAGE = { url: "/og/home.jpg", width: 1200, height: 630, alt: "Caimue: Tamil and Malayalam micro-series, short films and originals" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.caimue.com"),
@@ -56,6 +62,18 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   keywords: ["Tamil micro-series", "Malayalam micro-series", "Tamil short films", "Malayalam short films", "digital entertainment", "brand micro-series", "Ennitto", "Ennamo", "TeqDots"],
   authors: [{ name: "Caimue" }],
+  creator: "Caimue",
+  publisher: "Caimue Inc.",
+  applicationName: "Caimue",
+  category: "entertainment",
+  // every page may be indexed, with large image previews and full snippets for search and answer engines;
+  // pages that must stay out (the design lab) set their own robots
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  formatDetection: { email: false, address: false, telephone: false },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -81,6 +99,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${urbanist.variable} ${playfair.variable} ${inter.variable} ${jakarta.variable} ${caveat.variable}`} suppressHydrationWarning>
       <body className="antialiased">
+        {/* who Caimue is, for search and answer engines (schema.org; lib/seo.ts) */}
+        <JsonLd data={[organizationLd(), websiteLd()]} />
         <ThemeProvider>
           <SmoothScroll />
           <AnimationGate />
@@ -90,6 +110,17 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </ThemeProvider>
+        {/* Google Analytics 4 (9 Dec 2026): off until NEXT_PUBLIC_GA_ID is set (Vercel > Settings > Environment Variables).
+            Loaded after the page has finished loading, so it never slows the first view */}
+        {GA_ID && (
+          <>
+            {/* Google gives either a tag container ID (GTM-…, loads gtm.js and holds its own config) or a measurement ID (G-…) */}
+            <Script src={GA_ID.startsWith("GTM-") ? `https://www.googletagmanager.com/gtm.js?id=${GA_ID}` : `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
+            <Script id="ga4" strategy="lazyOnload">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${GA_ID.startsWith("GTM-") ? "" : `gtag('config','${GA_ID}');`}`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

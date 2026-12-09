@@ -44,5 +44,5 @@
   .cg-avatar{ width:76px; height:76px; }
   .cg-name{ font-size:20px !important; }
   .cg-role{ font-size:13px; }
-  .cg-role--long{ font-size:11.5px; }
+  .cg-role--long{ font-size:12px; letter-spacing:-.01em; }
 }

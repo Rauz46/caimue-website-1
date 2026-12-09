@@ -9,3 +9,11 @@ contact/topic-*.webp (Contact page topic cards, 2 Dec 2026) <- Unsplash, free un
   topic-film.webp    photo-1543235074-4768b5c2233c (unsplash.com/photos/black-shoulder-mount-camera-Wnly2mV4YKw)
   topic-brand.webp   photo-1758691736980-c619fa4203bb (unsplash.com/photos/team-brainstorming-ideas-on-a-glass-wall-with-sticky-notes-2kHqlCwj35E)
   topic-team.webp    photo-1572021335469-31706a17aaef (unsplash.com/photos/four-coworkers-smiling-around-laptop-at-table-Of_m3hMsoAA)
+process/*.webp (For Brands "From Brief To Release In Weeks" tabs, 3 Dec 2026) <- Unsplash, free under the Unsplash License, cropped 4:3 (1200x900):
+  brief.webp    photo-1758876020337-2501eeb1ede5 (woman waving hello on a video call, notebook open)
+  story.webp    photo-1624961151169-b3df5c0f06ab (hands on a storyboard)
+  shoot.webp    photo-1515634928627-2a4e0dae3ddf (person holding a clapperboard)
+  release.webp  photo-1758598497143-84a0cfdc9958 (man on a couch smiling at his smartphone)
+  report.webp   photo-1758102776704-8389e082e035 (two women looking at a smartphone together)
+artists/on-set.webp (For Artists "What You Get", 3 Dec 2026) <- Pexels photo 8088378 (actors on a film set, director's chair in front),
+  free under the Pexels License: https://www.pexels.com/photo/8088378/

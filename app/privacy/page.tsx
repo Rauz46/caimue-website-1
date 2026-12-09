@@ -37,7 +37,7 @@ export default function PrivacyPage() {
                             Privacy Policy
                         </h1>
                         <p className="text-gray-500 text-base">
-                            Effective date: April 24, 2026 &nbsp;·&nbsp; Last updated: April 24, 2026
+                            Effective date: April 24, 2026 &nbsp;·&nbsp; Last updated: December 3, 2026
                         </p>
                     </motion.div>
 
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
                     {/* Sections */}
                     <Section title="1. Who We Are" delay={0.15}>
                         <p>
-                            Caimue is a video-first B2B marketing agency headquartered in Tampa, Florida, USA, with teams in Chennai, India and London, UK. We produce corporate videos, LinkedIn media campaigns, and marketing websites for brands, alongside original short films, regional digital content (FunShortz), and documentary-style business content (TeqDots) across Tamil, Malayalam, and English. We also partner with brands and support independent filmmakers through funding and production services.
+                            Caimue is a digital entertainment company headquartered in Tampa, Florida, USA, with teams in Chennai, India and London, UK. We make micro-series, short films and feature films in Tamil and Malayalam, with new artists in front of the camera and brands that want to be part of the story. Our work is published on our channels, including Ennitto, Ennamo and TeqDots.
                         </p>
                         <p>
                             <strong>Data controller:</strong> Caimue Inc., 1211 Tech Blvd., Suite #23, Tampa, FL 33619, United States.
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
                         <p>We use the information we collect to:</p>
                         <ul className="list-disc pl-5 space-y-2">
                             <li>Respond to your enquiries, collaboration requests, or brand partnership proposals.</li>
-                            <li>Assess and process filmmaker funding or production support applications.</li>
+                            <li>Review the work that actors, writers, directors and other artists send us, and consider it for our productions.</li>
                             <li>Send you updates about Caimue projects, releases, or opportunities — only where you have opted in or have a legitimate interest in receiving such communications.</li>
                             <li>Analyse website performance and improve user experience.</li>
                             <li>Comply with applicable legal obligations.</li>
@@ -122,6 +122,9 @@ export default function PrivacyPage() {
                             </li>
                             <li>
                                 <strong>Analytics providers:</strong> Aggregated, anonymised usage data may be shared with analytics platforms.
+                            </li>
+                            <li>
+                                <strong>Embedded content:</strong> Some pages show thumbnails of our videos hosted on YouTube. When they load, YouTube may receive technical data such as your IP address, under its own privacy policy.
                             </li>
                             <li>
                                 <strong>Legal requirements:</strong> We may disclose your information if required by law, court order, or government authority, or to protect the rights, property, or safety of Caimue, our users, or others.
@@ -176,7 +179,7 @@ export default function PrivacyPage() {
 
                     <Section title="11. Third-Party Links" delay={0.65}>
                         <p>
-                            Our website may contain links to third-party websites, social media platforms, or partner pages (e.g., Instagram, LinkedIn, OTT platforms). We are not responsible for the privacy practices of those sites. We encourage you to review their privacy policies before providing them with any personal information.
+                            Our website may contain links to third-party websites, social media platforms, or partner pages (e.g., YouTube, Instagram, LinkedIn, OTT platforms). We are not responsible for the privacy practices of those sites. We encourage you to review their privacy policies before providing them with any personal information.
                         </p>
                     </Section>
 

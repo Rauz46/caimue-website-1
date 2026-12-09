@@ -5,6 +5,8 @@
 
 /* the reel fills the hero */
 .hlb-reel{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+/* the still shown until the reel's first frame (was the poster attribute): only screens that show this video fetch it */
+@media (min-width:768px){ .hlb-reel{ background:url(/videos/hero-reel-poster.jpg) center/cover no-repeat; } }
 
 /* the brand-purple grade used to be two blend layers over the video; it is now baked into the video files
    (reference/hero-reel: bake.py applies the same W3C colour blend), so phones composite one layer, not three */
@@ -36,24 +38,42 @@
 .hlb-strip{ list-style:none; margin:3rem 0 0; padding:0; display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:12px; }
 .hlb-card{ position:relative; aspect-ratio:16/10; border-radius:10px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.35); transition:transform .25s cubic-bezier(.23,1,.32,1); }
 .hlb-card:hover{ transform:translateY(-4px); }
+.hlb-screen{ display:none; }
 
-/* phones: one centred column. The reel stays as a deep logo-purple backdrop (a flat 62% layer plus a floor under the
-   posters), so every line of text reads clearly; the scattered stars and the corner discs are left out here */
+/* phones (3 Dec): the text leads on the logo purple, and the reel plays below it in its own colours, framed like a
+   screen (rounded, a faint light rim, a soft shadow). The background reel, its shade and the poster row are
+   desktop and tablet only. Stars and corner discs are left out here. */
 @media (max-width:767px){
-  .hlb-shade{ background:
-    linear-gradient(to top, rgba(80,13,127,.95) 0%, rgba(80,13,127,.55) 30%, rgba(80,13,127,0) 55%),
-    linear-gradient(rgba(80,13,127,.62), rgba(80,13,127,.62)); }
+  .hlb-reel, .hlb-strip, .hlb-shade{ display:none; }
   .hlb-decor .cm-decor, .hlb-decor .cm-hs{ display:none; }
-  .hlb-copy{ margin-inline:auto; text-align:center; display:flex; flex-direction:column; align-items:center; }
-  .hlb-kicker{ margin-bottom:.875rem; color:rgba(255,255,255,.85); }
-  .hlb-h{ font-size:clamp(2.75rem, 1.2rem + 8vw, 3.6rem); line-height:1.02; }
+  /* the reel fills the rest of the hero edge to edge, with no frame: it fades in from the purple above and back
+     into it at the foot (owner, 3 Dec: no hard edges) */
+  .hlb-inner{ justify-content:flex-start; padding-bottom:0; }
+  /* as smooth as desktop: the same purple-graded footage under the same light purple layer, and a long eased fade
+     (many stops, so the edge never shows as a band) */
+  /* the top fade starts behind the buttons and eases in over most of the video's height; the foot does NOT fade
+     out (that was the sudden edge): like desktop, the video runs to the hero's bottom under a soft purple shade */
+  .hlb-screen{ --fade:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.03) 7%, rgba(0,0,0,.1) 14%, rgba(0,0,0,.21) 21%,
+      rgba(0,0,0,.35) 28%, rgba(0,0,0,.5) 35%, rgba(0,0,0,.65) 42%, rgba(0,0,0,.79) 49%, rgba(0,0,0,.9) 56%, rgba(0,0,0,.97) 63%, #000 70%);
+    display:block; position:relative; z-index:0; order:1; align-self:stretch; flex:1 0 20rem; margin:-4.5rem calc(50% - 50vw) 0;
+    -webkit-mask-image:var(--fade); mask-image:var(--fade); }
+  /* the buttons sit at the foot of the hero, over the reel (Searchlight / Apple TV phone heroes): text at the top,
+     the reel in the middle, the way in at the bottom. .hlb-copy dissolves so its parts can be ordered around the reel. */
+  .hlb-inner{ align-items:center; text-align:center; }
+  .hlb-copy{ display:contents; }
+  .hlb-kicker, .hlb-h, .hlb-sub{ position:relative; z-index:1; }
+  .hlb-ctas{ position:relative; z-index:2; order:2; margin:-5.25rem 0 2.25rem !important; }
+  .hlb-screen video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hlb-screen::after{ content:""; position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(80,13,127,.7) 0%, rgba(80,13,127,.25) 30%, rgba(80,13,127,0) 55%), rgba(80,13,127,.35); }
+  .hlb-kicker{ margin-bottom:.875rem; color:rgba(255,255,255,.88); }
+  /* the heading is the hero on a phone: as wide as the screen allows */
+  .hlb-h{ font-size:clamp(3rem, 15vw, 4.25rem); line-height:.98; letter-spacing:-.035em; }
   .hlb-sub{ margin-top:1.125rem; max-width:22rem; color:#fff; font-size:1rem; line-height:1.55; }
-  .hlb-ctas{ margin-top:1.5rem; width:100%; max-width:20rem; flex-direction:column; gap:.625rem; }
-  .hlb-ctas .hero-btn{ width:100%; justify-content:center; text-align:center; }
-  .hlb-strip{ margin-top:2.25rem; }
-  .hlb-strip{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; margin-right:-1rem; padding-right:1rem; scrollbar-width:none; }
-  .hlb-strip::-webkit-scrollbar{ display:none; }
-  .hlb-card{ flex:0 0 42%; scroll-snap-align:start; }
+  /* compact pills side by side, as on desktop (owner, 3 Dec: the two full-width buttons were too heavy) */
+  .hlb-ctas{ justify-content:center; flex-wrap:nowrap; gap:.5rem; }
+  .hlb-ctas .hero-btn{ padding:12px 16px; font-size:.875rem; white-space:nowrap; }
+  @media (max-width:359px){ .hlb-ctas{ flex-wrap:wrap; } }
 }
 
 /* desktop and laptop: the reel plays on the right; the left is a solid deep-blue ground under the text, and the reel's
@@ -65,7 +85,8 @@
     linear-gradient(rgba(80,13,127,.42), rgba(80,13,127,.42)); }
 }
 
-@media (prefers-reduced-motion: reduce){ .hlb-reel{ visibility:hidden; } .hlb{ background:#500D7F url(/videos/hero-reel-poster.jpg) center/cover no-repeat; } }
+@media (prefers-reduced-motion: reduce){ .hlb-screen video{ visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) and (min-width:768px){ .hlb-reel{ visibility:hidden; } .hlb{ background:#500D7F url(/videos/hero-reel-poster.jpg) center/cover no-repeat; } }
 @media (prefers-reduced-motion: reduce) and (min-width:1024px){
   .hlb{ background:linear-gradient(90deg, #500D7F 38%, rgba(80,13,127,0) 66%), #500D7F url(/videos/hero-reel-poster.jpg) right center/auto 100% no-repeat; }
 }
@@ -98,3 +119,10 @@
    margin left of the text) and drifts with it */
 .hlb-dot-y{ top:auto; right:auto; width:22px; height:22px;
   left:calc(var(--S) * 0.023 - 11px); bottom:calc(var(--S) * 0.848 - 11px); animation:cm-drift-a 26s ease-in-out infinite alternate; }
+
+/* phones (3 Dec): a subtle grid, seen only at the two sides; the middle stays clear behind the text and the reel */
+@media (max-width:767px){
+  .hlb .hlb-grid{ display:block;
+    -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,.85) 0%, transparent 30%, transparent 70%, rgba(0,0,0,.85) 100%);
+    mask-image:linear-gradient(90deg, rgba(0,0,0,.85) 0%, transparent 30%, transparent 70%, rgba(0,0,0,.85) 100%); }
+}

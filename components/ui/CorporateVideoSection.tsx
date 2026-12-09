@@ -15,7 +15,7 @@ import { HandDrawnScribbles } from "@/components/effects/HandDrawnScribbles";
 //   Ignitho (2 Dec, from the owner): its "Build Your Career at Ignitho" YouTube film and two vertical LinkedIn videos
 //   from Ignitho India (hiring, Academy), linked to the posts, covers saved in public/stock/brands. (The Diwali video
 //   was dropped: a fourth video made the row shorter than the other tabs.)
-//   XIME (2 Dec, owner): Live a Little is XIME's film.
+//   XIME (2 Dec, owner): Live a Little is XIME's film. (3 Dec, owner: Kaadhal GPT replaces Vishudha Sakshi.)
 // Brands with fewer than three are filled with our own short films (regular YouTube videos, not Shorts), spread
 // evenly, until their own work is picked. Brands with real work come first. `short` = a vertical YouTube Short;
 // `pillar` = vertical footage in a wide upload. Each video links out to YouTube, or to `href` with its `via` platform.
@@ -55,7 +55,7 @@ const clients: ReelClient[] = [
     ] },
     { name: "XIME", logo: L + "xime.png", videos: [
         { id: "UbEN3ahOKcI", time: "6:14", title: "Live a Little — Tamil Short Film" },
-        { id: "gReRs-8_evY", time: "15:13", title: "Vishudha Sakshi — Malayalam Short Film" },
+        { id: "hoCCy57WKbA", time: "10:21", title: "Kaadhal GPT — Tamil Short Film" },
         { id: "8oB4Golm4wQ", time: "11:28", title: "Welcome Home — Malayalam Short Film" },
     ] },
 ];
