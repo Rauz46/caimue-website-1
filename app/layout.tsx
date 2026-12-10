@@ -66,6 +66,8 @@ export const metadata: Metadata = {
   publisher: "Caimue Inc.",
   applicationName: "Caimue",
   category: "entertainment",
+  // Google Search Console ownership check (the HTML tag method); keep it, or the site stops being verified
+  verification: { google: "0345RSreuQD4nbwMItblQCm9Ze3zJdsGJNh93q3B8TQ" },
   // every page may be indexed, with large image previews and full snippets for search and answer engines;
   // pages that must stay out (the design lab) set their own robots
   robots: {
