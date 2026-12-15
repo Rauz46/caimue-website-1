@@ -22,9 +22,7 @@ export const HandDrawnScribbles = () => {
                 viewport={{ amount: 0 }}
                 whileInView={{ transform: ["rotate(0deg) scale(1)", "rotate(10deg) scale(1.1)", "rotate(0deg) scale(1)"],  }}
                 transition={{ duration: 2, repeat: 0, ease: "easeInOut" }}
-            >
-                ★
-            </motion.div>
+            ><img className="deco-img" loading="lazy" decoding="async" src="/deco/mark-11.webp" alt="" aria-hidden="true" width={56} height={66} style={{ margin: -13 }} draggable={false} /></motion.div>
 
             <motion.div
                 className="absolute top-32 left-[5%] w-12 h-12 text-pink-500 opacity-60"
@@ -46,9 +44,7 @@ export const HandDrawnScribbles = () => {
                 viewport={{ amount: 0 }}
                 whileInView={{ transform: ["rotate(-5deg)", "rotate(5deg)", "rotate(-5deg)"] }}
                 transition={{ duration: 3, repeat: 0, ease: "easeInOut" }}
-            >
-                →
-            </motion.div>
+            ><img className="deco-img" loading="lazy" decoding="async" src="/deco/mark-12.webp" alt="" aria-hidden="true" width={48} height={58} style={{ margin: -11 }} draggable={false} /></motion.div>
 
             <motion.div
                 className="absolute top-[55%] left-[2%] w-14 h-14 text-pink-500 opacity-60"
@@ -72,9 +68,7 @@ export const HandDrawnScribbles = () => {
                 viewport={{ amount: 0 }}
                 whileInView={{ transform: ["scale(1)", "scale(1.2)", "scale(1)"] }}
                 transition={{ duration: 2.5, repeat: 0, ease: "easeInOut" }}
-            >
-                ★
-            </motion.div>
+            ><img className="deco-img" loading="lazy" decoding="async" src="/deco/mark-11.webp" alt="" aria-hidden="true" width={56} height={66} style={{ margin: -13 }} draggable={false} /></motion.div>
 
             <motion.div
                 className="absolute top-[50%] right-[2%] w-16 h-16 text-purple-500 opacity-60"
@@ -95,9 +89,7 @@ export const HandDrawnScribbles = () => {
                 viewport={{ amount: 0 }}
                 whileInView={{ transform: ["translateY(-2px)", "translateY(2px)", "translateY(-2px)"] }}
                 transition={{ duration: 4, repeat: 0, ease: "easeInOut", delay: 0.8 }}
-            >
-                Action!
-            </motion.div>
+            ><img className="deco-img" loading="lazy" decoding="async" src="/deco/action-19.webp" alt="" aria-hidden="true" width={57} height={42} style={{ margin: -7 }} draggable={false} /></motion.div>
 
             {/* Bottom Section Scribbles */}
             <motion.div
@@ -105,18 +97,14 @@ export const HandDrawnScribbles = () => {
                 viewport={{ amount: 0 }}
                 whileInView={{ transform: ["rotate(0deg)", "rotate(-10deg)", "rotate(0deg)"] }}
                 transition={{ duration: 3.5, repeat: 0, ease: "easeInOut" }}
-            >
-                ★
-            </motion.div>
+            ><img className="deco-img" loading="lazy" decoding="async" src="/deco/mark-20.webp" alt="" aria-hidden="true" width={47} height={58} style={{ margin: -11 }} draggable={false} /></motion.div>
 
             <motion.div
                 className="absolute bottom-32 right-[18%] font-handwriting text-base text-yellow-400 opacity-60"
                 viewport={{ amount: 0 }}
                 whileInView={{ transform: ["translateX(-3px)", "translateX(3px)", "translateX(-3px)"] }}
                 transition={{ duration: 5, repeat: 0, ease: "easeInOut" }}
-            >
-                Cinema
-            </motion.div>
+            ><img className="deco-img" loading="lazy" decoding="async" src="/deco/cinema-21.webp" alt="" aria-hidden="true" width={51} height={36} style={{ margin: -6 }} draggable={false} /></motion.div>
 
             <motion.div
                 className="absolute bottom-24 left-[8%] w-12 h-12 text-pink-500 opacity-60"
@@ -134,18 +122,14 @@ export const HandDrawnScribbles = () => {
                 viewport={{ amount: 0 }}
                 whileInView={{ transform: ["rotate(0deg) scale(1)", "rotate(15deg) scale(1.15)", "rotate(0deg) scale(1)"],  }}
                 transition={{ duration: 2, repeat: 0, ease: "easeInOut", delay: 0.3 }}
-            >
-                ★
-            </motion.div>
+            ><img className="deco-img" loading="lazy" decoding="async" src="/deco/mark-22.webp" alt="" aria-hidden="true" width={38} height={50} style={{ margin: -9 }} draggable={false} /></motion.div>
 
             <motion.div
                 className="absolute bottom-28 left-[20%] font-handwriting text-sm text-pink-500 opacity-60"
                 viewport={{ amount: 0 }}
                 whileInView={{ transform: ["translateY(-4px)", "translateY(4px)", "translateY(-4px)"] }}
                 transition={{ duration: 6, repeat: 0, ease: "easeInOut", delay: 1.5 }}
-            >
-                Stories
-            </motion.div>
+            ><img className="deco-img" loading="lazy" decoding="async" src="/deco/stories-23.webp" alt="" aria-hidden="true" width={44} height={30} style={{ margin: -5 }} draggable={false} /></motion.div>
         </div>
     );
 };

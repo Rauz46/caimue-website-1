@@ -25,10 +25,10 @@ export const ORG = {
     ],
     channels: [
         { name: "Ennitto", url: "https://www.youtube.com/@ennitto", language: "ml", description: "Original Malayalam short films and micro-series. New faces, familiar feelings." },
-        { name: "Ennamo", url: "https://www.youtube.com/channel/UCXWl6JIzlHIJCYbaCvV_VFg", language: "ta", description: "Original Tamil shorts and micro-series, made in Chennai." },
+        { name: "Ennamo", url: "https://www.youtube.com/channel/UCXWl6JIzlHIJCYbaCvV_VFg", language: "ta", description: "Original Tamil short films and micro-series, made in Chennai." },
         { name: "TeqDots", url: "https://www.youtube.com/@TeqThots", language: "en", description: "How technology companies are built, told by the people building them." },
     ],
-    knowsAbout: ["Tamil micro-series", "Malayalam micro-series", "Tamil short films", "Malayalam short films", "Feature films", "Brand micro-series", "Branded entertainment", "Vertical video series", "Founder stories"],
+    knowsAbout: ["Tamil micro-series", "Malayalam micro-series", "Tamil short films", "Malayalam short films", "Feature films", "Brand micro-series", "Branded entertainment", "Vertical video series", "Micro-dramas", "Branded content", "Brand integration", "Founder stories"],
 } as const;
 
 const ORG_ID = `${SITE_URL}/#organization`;

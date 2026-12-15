@@ -7,6 +7,8 @@ import Image from "next/image";
 import { LivelyCard } from "@/components/ui/LivelyCard";
 import { HandDrawnScribbles } from "@/components/effects/HandDrawnScribbles";
 import { SectionDownArrow } from "@/components/ui/SectionDownArrow";
+import { DeferredImg } from "@/components/ui/DeferredImg";
+import { posterAltFor } from "@/lib/films";
 import "./track-record.css";
 
 export function JourneySection() {
@@ -82,15 +84,33 @@ export function JourneySection() {
 //    with a disc pair behind it). Since 25 Nov the visuals are still: no rotation, no blur, nothing moves inside on
 //    hover (the card itself lifts). Disc colours per card: .tr-d--yellow / --red / --orange in globals.css.
 
+// Cut-out widths at 260px, 460px and the full 760px height (public/cutouts/c-*-260.webp, -460.webp; 14 Dec 2026
+// speed pass). They show 224px (sides) or 260px (centre) tall at every width, so phones and 1x screens take a
+// smaller file and high-density screens still get the full one.
+const CUT_W: Record<string, [number, number, number]> = {
+    "c-piqual": [260, 459, 759], "c-xime": [237, 419, 692], "c-hael": [207, 367, 606],
+    "c-artist2": [194, 343, 566], "c-megha": [187, 330, 546], "c-sajan": [211, 373, 617],
+};
+function cut(src: string, height: number) {
+    const base = src.replace(/\.webp$/, "");
+    const [w1, w2, w3] = CUT_W[base.split("/").pop()!];
+    return {
+        src,
+        srcSet: `${base}-260.webp ${w1}w, ${base}-460.webp ${w2}w, ${src} ${w3}w`,
+        sizes: `${Math.ceil((w3 * height) / 760)}px`,
+        width: w3,
+        height: 760,
+    };
+}
+
 // People group: front person centred and tallest, the two flanking a step back at the card edges, all sharp
 function Group({ l, c, r }: { l: [string, string]; c: [string, string]; r: [string, string] }) {
     return (
         <div className="lc-group">
-            {/* eslint-disable @next/next/no-img-element */}
-            <img className="lc-p" data-slot="l" src={l[0]} alt={l[1]} loading="lazy" decoding="async" />
-            <img className="lc-p" data-slot="r" src={r[0]} alt={r[1]} loading="lazy" decoding="async" />
-            <img className="lc-p" data-slot="c" src={c[0]} alt={c[1]} loading="lazy" decoding="async" />
-            {/* eslint-enable @next/next/no-img-element */}
+            {/* below the fold on every screen: loaded once the page has settled (DeferredImg, 14 Dec speed pass) */}
+            <DeferredImg className="lc-p" data-slot="l" {...cut(l[0], 224)} alt={l[1]} />
+            <DeferredImg className="lc-p" data-slot="r" {...cut(r[0], 224)} alt={r[1]} />
+            <DeferredImg className="lc-p" data-slot="c" {...cut(c[0], 260)} alt={c[1]} />
         </div>
     );
 }
@@ -107,9 +127,9 @@ function ReachCard() {
             visualHeight={250}
             visual={
                 <>
-                    <div className="lc-poster lc-poster--l"><Image src="/images/Movies/Welcome Home.jpg" alt="Welcome Home" fill sizes="200px" /></div>
-                    <div className="lc-poster lc-poster--r"><Image src="/images/Movies/Malsya Mandooka Mahamaham.jpg" alt="Malsya Mandooka Mahamaham" fill sizes="200px" /></div>
-                    <div className="lc-poster lc-poster--c"><Image src="/images/Movies/Smile!.jpg" alt="Smile!" fill sizes="200px" /></div>
+                    <div className="lc-poster lc-poster--l"><Image src="/images/Movies/Welcome Home.jpg" alt={posterAltFor("/images/Movies/Welcome Home.jpg", "Welcome Home")} fill sizes="200px" /></div>
+                    <div className="lc-poster lc-poster--r"><Image src="/images/Movies/Malsya Mandooka Mahamaham.jpg" alt={posterAltFor("/images/Movies/Malsya Mandooka Mahamaham.jpg", "Malsya Mandooka Mahamaham")} fill sizes="200px" /></div>
+                    <div className="lc-poster lc-poster--c"><Image src="/images/Movies/Smile!.jpg" alt={posterAltFor("/images/Movies/Smile!.jpg", "Smile!")} fill sizes="200px" /></div>
                 </>
             }
         />
@@ -124,7 +144,7 @@ function BrandCard() {
             className="tr-card tr-d--red"
             stat="15+"
             icon={<Handshake size={22} />}
-            text="Brand collaborations, written into the story."
+            text="Brand collaborations with Piqual, Hael, XIME and more, written into the story."
             visualHeight={260}
             visual={<Group l={["/cutouts/c-piqual.webp", "Piqual brand film"]} c={["/cutouts/c-hael.webp", "Hael brand film"]} r={["/cutouts/c-xime.webp", "XIME brand film"]} />}
         />
@@ -139,7 +159,7 @@ function ArtistsCard() {
             className="tr-card tr-d--orange"
             stat="25+"
             icon={<Sparkles size={22} />}
-            text="Artists discovered: writers, directors and actors."
+            text="Artists discovered: writers, directors and actors who made their first work with us."
             visualHeight={260}
             visual={<Group l={["/cutouts/c-artist2.webp", "An artist discovered by Caimue"]} c={["/cutouts/c-megha.webp", "Megha, an artist discovered by Caimue"]} r={["/cutouts/c-sajan.webp", "An artist discovered by Caimue"]} />}
         />

@@ -21,9 +21,7 @@ export function FloatingScribbles({ color = "text-white", className }: { color?:
                 className="absolute top-[12%] left-[4%] hidden xl:block"
             >
                 <div className="relative rotate-[-6deg]">
-                    <span className={`font-handwriting text-3xl font-medium tracking-wide blur-[0.5px]`}>
-                        Action!
-                    </span>
+                    <span className={`font-handwriting text-3xl font-medium tracking-wide blur-[0.5px]`}><img className="deco-img" loading="lazy" decoding="async" src="/deco/action-0.webp" alt="" aria-hidden="true" width={100} height={58} style={{ margin: -11 }} draggable={false} /></span>
                     <svg width="40" height="20" viewBox="0 0 40 20" fill="none" className="absolute -bottom-4 left-2 opacity-70">
                         <path d="M2 2 Q 20 18, 38 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                     </svg>
@@ -46,9 +44,7 @@ export function FloatingScribbles({ color = "text-white", className }: { color?:
             >
                 <div className="flex items-center gap-2 rotate-[4deg]">
                     <div className="w-2 h-2 rounded-full bg-current animate-pulse" />
-                    <span className="font-handwriting text-2xl font-medium blur-[0.3px]">
-                        Rolling...
-                    </span>
+                    <span className="font-handwriting text-2xl font-medium blur-[0.3px]"><img className="deco-img" loading="lazy" decoding="async" src="/deco/rolling-1.webp" alt="" aria-hidden="true" width={86} height={50} style={{ margin: -9 }} draggable={false} /></span>
                 </div>
             </motion.div>
 
@@ -67,9 +63,7 @@ export function FloatingScribbles({ color = "text-white", className }: { color?:
                 className="absolute bottom-[25%] left-[5%] hidden xl:block max-w-[150px]"
             >
                 <div className="relative rotate-[-3deg]">
-                    <span className="font-handwriting text-xl blur-[0.4px]">
-                        Built to scale
-                    </span>
+                    <span className="font-handwriting text-xl blur-[0.4px]"><img className="deco-img" loading="lazy" decoding="async" src="/deco/built-to-scale-2.webp" alt="" aria-hidden="true" width={101} height={42} style={{ margin: -7 }} draggable={false} /></span>
                     <svg width="80" height="10" viewBox="0 0 80 10" fill="none" className="absolute top-full left-0">
                         <path d="M2 2 C 20 8, 40 8, 78 2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
                     </svg>
@@ -91,9 +85,9 @@ export function FloatingScribbles({ color = "text-white", className }: { color?:
                 className="absolute top-[45%] right-[5%] hidden 2xl:block"
             >
                 <div className="relative rotate-[5deg] text-center">
-                    <span className="text-lg block mb-1">✦</span>
+                    <span className="text-lg block mb-1"><img className="deco-img" loading="lazy" decoding="async" src="/deco/mark-3.webp" alt="" aria-hidden="true" width={29} height={42} style={{ margin: -7 }} draggable={false} /></span>
                     <span className="font-handwriting text-xl leading-tight blur-[0.4px]">
-                        Elevate<br />your content
+                        <span ><img className="deco-img" loading="lazy" decoding="async" src="/deco/elevate-4.webp" alt="" aria-hidden="true" width={62} height={39} style={{ margin: -7 }} draggable={false} /></span><br /><span ><img className="deco-img" loading="lazy" decoding="async" src="/deco/your-content-5.webp" alt="" aria-hidden="true" width={100} height={39} style={{ margin: -7 }} draggable={false} /></span>
                     </span>
                 </div>
             </motion.div>
@@ -125,7 +119,7 @@ export function FloatingScribbles({ color = "text-white", className }: { color?:
                 className="absolute top-[25%] right-[12%] hidden xl:block"
             >
                 <div className="relative rotate-[-2deg] border border-current rounded px-2 py-1 opacity-60">
-                    <span className="font-handwriting text-sm">Scene 01</span>
+                    <span className="font-handwriting text-sm"><img className="deco-img" loading="lazy" decoding="async" src="/deco/scene-01-6.webp" alt="" aria-hidden="true" width={53} height={30} style={{ margin: -5 }} draggable={false} /></span>
                 </div>
             </motion.div>
 
@@ -141,7 +135,7 @@ export function FloatingScribbles({ color = "text-white", className }: { color?:
                         <path d="M10 20 H30 M20 10 V30" stroke="currentColor" strokeWidth="1" />
                         <circle cx="20" cy="20" r="15" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
                     </svg>
-                    <span className="absolute top-full left-1/2 -translate-x-1/2 text-[10px] pt-1 font-mono tracking-widest uppercase">Focus</span>
+                    <span className="absolute top-full left-1/2 -translate-x-1/2 text-[10px] pt-1 font-mono tracking-widest uppercase"><img className="deco-img" loading="lazy" decoding="async" src="/deco/focus-7.webp" alt="" aria-hidden="true" width={41} height={24} style={{ margin: -4 }} draggable={false} /></span>
                 </div>
             </motion.div>
 
@@ -154,7 +148,7 @@ export function FloatingScribbles({ color = "text-white", className }: { color?:
             >
                 <div className="flex items-center gap-1">
                     <div className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
-                    <span className="font-mono text-[10px] tracking-widest">REC</span>
+                    <span className="font-mono text-[10px] tracking-widest"><img className="deco-img" loading="lazy" decoding="async" src="/deco/rec-8.webp" alt="" aria-hidden="true" width={28} height={24} style={{ margin: -4 }} draggable={false} /></span>
                 </div>
             </motion.div>
 
@@ -178,7 +172,7 @@ export function FloatingScribbles({ color = "text-white", className }: { color?:
                 className="absolute bottom-[15%] left-[3%] hidden xl:block"
             >
                 <div className="flex items-center gap-2 -rotate-3">
-                    <span className="font-handwriting text-sm">Sound On</span>
+                    <span className="font-handwriting text-sm"><img className="deco-img" loading="lazy" decoding="async" src="/deco/sound-on-9.webp" alt="" aria-hidden="true" width={55} height={30} style={{ margin: -5 }} draggable={false} /></span>
                     <div className="flex items-center gap-[2px]">
                         {[4, 8, 12, 6, 10].map((h, i) => (
                             <motion.div
@@ -202,7 +196,7 @@ export function FloatingScribbles({ color = "text-white", className }: { color?:
                 className="absolute bottom-[25%] right-[5%] hidden 2xl:block"
             >
                 <div className="border border-current rounded-sm px-1.5 py-0.5">
-                    <span className="font-mono text-[10px] font-bold">4K</span>
+                    <span className="font-mono text-[10px] font-bold"><img className="deco-img" loading="lazy" decoding="async" src="/deco/4k-10.webp" alt="" aria-hidden="true" width={19} height={24} style={{ margin: -4 }} draggable={false} /></span>
                 </div>
             </motion.div>
         </div>

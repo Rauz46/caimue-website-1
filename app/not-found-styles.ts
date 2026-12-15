@@ -1,4 +1,14 @@
-/* 404 page styles, loaded only by app/not-found.tsx.
+// The 404 page styles (were app/not-found.css). They are written into the 404 page itself by app/not-found.tsx
+// (a <style> tag) instead of being imported: Next.js treats the root not-found page as part of every page, so an
+// imported stylesheet was linked and preloaded on every page of the site (a render-blocking request, and the
+// "preloaded but not used" console warning on /contact). Now only the 404 page carries them (11 Dec 2026 speed pass).
+// Next also carries the 404 page in every page's data, so the text is minified (comments and spacing dropped) to keep
+// that small; edit the readable source below.
+const minify = (css: string) =>
+    css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{};,>])\s*/g, "$1").replace(/:\s+/g, ":").replace(/;}/g, "}").trim();
+// (a space before ":" is kept on purpose: in a selector like ".a :hover" it means a descendant)
+
+export const NOT_FOUND_CSS = minify(`/* 404 page styles, loaded only by app/not-found.tsx.
    A floating island at sunset with faceted 404 letters on a white ground filled with the site's card-disc language.
    Motion after the "orange dot motion system" prompt (prompt-motion.com): one dot connects the intro, small springs,
    no dead time, nothing that is not attached to an element on screen. No pointer interaction. */
@@ -118,3 +128,4 @@
 @media (prefers-reduced-motion: reduce){
   .nf *{ animation:none !important; }
 }
+`);

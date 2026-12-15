@@ -1,5 +1,5 @@
 import Link from "next/link";
-import "./not-found.css";
+import { NOT_FOUND_CSS } from "./not-found-styles";
 
 /**
  * 404: a floating island at sunset in the brand colours, with the 404 as folded, faceted letters standing on it.
@@ -11,6 +11,8 @@ import "./not-found.css";
 export default function NotFound() {
   return (
     <section className="nf relative overflow-hidden">
+      {/* the 404 styles live in this page only (see not-found-styles.ts) */}
+      <style>{NOT_FOUND_CSS}</style>
       {/* same ground as the homepage's white sections, kept quieter than the hero: faint grid lines and softened doodles */}
       <div
         className="absolute inset-0 opacity-[0.06] pointer-events-none"

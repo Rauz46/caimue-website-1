@@ -8,7 +8,7 @@ import { allTeam } from "@/lib/crew";
  * artist photos) so they can surface in image search. Legacy routes redirect and are left out.
  * Update LAST_UPDATED when page content changes.
  */
-const LAST_UPDATED = new Date("2026-12-04");
+const LAST_UPDATED = new Date("2026-12-14");
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly", images: string[] = []) => ({

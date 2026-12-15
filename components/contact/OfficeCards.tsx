@@ -17,9 +17,11 @@ import "./office-cards.css";
  * Shared by the Contact page and the About page. Styles: .oc-*.
  */
 const OFFICES = [
-    { city: "Tampa", country: "United States", hq: true, tz: "America/New_York", locale: "en-US", photo: "/stock/offices/office-tampa-hq.webp", lines: ["1211, Tech Blvd., #23,", "Tampa, FL 33619"] },
-    { city: "Chennai", country: "India", hq: false, tz: "Asia/Kolkata", locale: "en-IN", photo: "/stock/offices/office-chennai-hq.webp", lines: ["6th Floor, Arihant Technopolis,", "Chennai, Tamil Nadu 600096"] },
-    { city: "London", country: "United Kingdom", hq: false, tz: "Europe/London", locale: "en-GB", photo: "/stock/offices/office-london-hq.webp", lines: ["75 King William Street,", "London EC4N 7BE"] },
+    // photos: 1080px copies (shown at most ~410px wide, so sharp on 3x phones and 2x desktops; the 1536px originals,
+    // ~2x the bytes, stay for the sitemap; 11 Dec 2026 speed pass)
+    { city: "Tampa", country: "United States", hq: true, tz: "America/New_York", locale: "en-US", photo: "/stock/offices/office-tampa-hq-1080.webp", lines: ["1211, Tech Blvd., #23,", "Tampa, FL 33619"] },
+    { city: "Chennai", country: "India", hq: false, tz: "Asia/Kolkata", locale: "en-IN", photo: "/stock/offices/office-chennai-hq-1080.webp", lines: ["6th Floor, Arihant Technopolis,", "Chennai, Tamil Nadu 600096"] },
+    { city: "London", country: "United Kingdom", hq: false, tz: "Europe/London", locale: "en-GB", photo: "/stock/offices/office-london-hq-1080.webp", lines: ["75 King William Street,", "London EC4N 7BE"] },
 ];
 
 function useNow() {

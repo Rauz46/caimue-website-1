@@ -11,7 +11,7 @@ import "./reveal-once.css";
  * Only elements still below the fold when the page opens wait for this; anything already on screen just shows, so
  * nothing on the first screen ever depends on JavaScript. Styles: reveal-once.css.
  */
-const TARGETS = ".cm-rise, .lc, .hc, .cm-disc, .cm-decor > *, .cm-decor-item, .au-step, .au-perk, .au-faq, .au-form-card, .au-logos";
+const TARGETS = ".cm-rise, .lc, .hc, .cm-disc, .cm-decor > *, .cm-decor-item, .au-step, .au-perk, .au-faq, .au-form-card, .au-logos, .fx-view";
 
 export function RevealOnce() {
     const path = usePathname();

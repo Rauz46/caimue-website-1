@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
 interface MapProps {
@@ -16,6 +16,18 @@ export default function WorldMap({
     lineColor = "#0ea5e9",
 }: MapProps) {
     const svgRef = useRef<SVGSVGElement>(null);
+
+    // The location pings are SVG <animate> loops. Those run on the main thread every frame on every page, even while
+    // the footer is far off screen (the CSS pause in AnimationGate doesn't reach them): measured on a phone, that kept
+    // the page busy about a quarter of the time while nobody touched it. Freeze their clock while the map is out of
+    // view and let it run on when it comes back; on screen nothing changes (11 Dec 2026 speed pass).
+    useEffect(() => {
+        const svg = svgRef.current;
+        if (!svg || typeof IntersectionObserver === "undefined") return;
+        const io = new IntersectionObserver(([e]) => (e.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations()), { rootMargin: "200px 0px" });
+        io.observe(svg);
+        return () => io.disconnect();
+    }, []);
 
     const projectPoint = (lat: number, lng: number) => {
         const x = (lng + 180) * (800 / 360);

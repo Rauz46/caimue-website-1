@@ -49,7 +49,7 @@ const BrandOwnerCard = () => (
         titlePrefix="Are you a"
         titleAccent="Brand Owner?"
         href="/contact#brands"
-        description="Looking to tell your story through content that people actually want to watch? We help brands create meaningful video content and integrate into stories naturally."
+        description="Looking to tell your story through content that people actually want to watch? We write your brand into micro-series and films in Tamil, Malayalam and English, as part of the story."
         icon={<Megaphone size={14} strokeWidth={2.5} />}
         accent="#FFC633"
         tone="purple"
@@ -65,7 +65,7 @@ const ArtistCard = () => (
         titlePrefix="Are you an"
         titleAccent="Aspiring Artist?"
         href="/contact#artists"
-        description="Are you an upcoming artist? Do you have talent in acting, writing scripts, directing, or shooting? We discover individual artists and bring them together to create films under our production. Reach out."
+        description="Are you an upcoming artist? Do you have talent in acting, writing scripts, directing, shooting, editing or music? Send us your work, no agents needed. If it fits a story on our slate, we call you."
         icon={<Sparkles size={14} strokeWidth={2.5} />}
         accent="#FFE89A"
         tone="red"

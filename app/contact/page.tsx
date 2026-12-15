@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
-import { motion } from "framer-motion";
 import { HeroGrid } from "@/components/effects/HeroGrid";
 import { BrandGround } from "@/components/ui/BrandGround";
 import { FloatingScribbles } from "@/components/effects/FloatingScribbles";
@@ -74,11 +73,11 @@ export default function ContactPage() {
                 <FloatingScribbles className="scale-75 origin-center opacity-80" />
 
                 <div className="container mx-auto px-4 relative z-30 text-center flex flex-col items-center justify-center">
-                    <motion.h1 className="cm-in font-serif text-4xl! md:text-5xl! lg:text-6xl! font-bold !text-white leading-[1.15]! mb-0! tracking-tight">
+                    <h1 className="cm-in font-serif text-4xl! md:text-5xl! lg:text-6xl! font-bold !text-white leading-[1.15]! mb-0! tracking-tight">
                         Let&apos;s Collaborate
-                    </motion.h1>
+                    </h1>
                     <p className="cm-in mt-4 text-base md:text-lg !text-white/90 leading-relaxed font-medium max-w-2xl mx-auto">
-                        Partner with a video-first marketing agency. Let&apos;s create stories that matter.
+                        Partner with a digital entertainment company making Tamil and Malayalam films. Let&apos;s create stories that matter.
                     </p>
                 </div>
             </section>
@@ -103,46 +102,45 @@ export default function ContactPage() {
                         {/* Left Column: Creative Info — centered on mobile */}
                         <div className="flex-1 w-full space-y-8 lg:space-y-0 lg:flex lg:flex-col lg:gap-8 text-center lg:text-left">
                             {/* Heading with gradient accent */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.7 }}
-                            >
+                            {/* entrances in CSS (fx-in), same motion as the framer versions, so nothing here waits for the
+                                scripts (11 Dec 2026 speed pass) */}
+                            <div className="fx-in" style={{ "--fx-y": "30px", "--fx-dur": ".7s" } as React.CSSProperties}>
                                 {/* the homepage label pill (sentence case), 2 Dec */}
-                                <motion.span
-                                    initial={{ opacity: 0, x: -10 }}
-                                    animate={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: 0.2 }}
-                                    className="inline-flex items-center px-4 py-2 rounded-full mb-4 text-[13px] font-semibold"
-                                    style={{ background: "#EAE0FB", color: "#5B299D" }}
+                                <span
+                                    className="fx-in inline-flex items-center px-4 py-2 rounded-full mb-4 text-[13px] font-semibold"
+                                    style={{ background: "#EAE0FB", color: "#5B299D", "--fx-x": "-10px", "--fx-y": "0px", "--fx-dur": ".5s", "--fx-delay": ".2s", "--fx-ease": "cubic-bezier(.22,1,.36,1)" } as React.CSSProperties}
                                 >
                                     Get in touch
-                                </motion.span>
+                                </span>
                                 {/* the site's one section-heading style (cm-h2), accent words in solid brand purple, 2 Dec */}
                                 <h2 className="cm-h2 font-serif">
                                     Ready to Get Your
                                     <br />
                                     <span className="text-[#5B299D]">Brand Noticed?</span>
                                 </h2>
-                            </motion.div>
+                                {/* the four topics and two facts in one line (14 Dec 2026 SEO copy pass): the page says what to
+                                    write about and carries real numbers; the site's description size */}
+                                <p className="mt-5 text-[#4A3F5C] text-base md:text-lg leading-relaxed">
+                                    Make a film, grow your brand, invest or join us. Our films have 2M+ organic views; 15+ brands work with us.
+                                </p>
+                            </div>
 
                             {/* the four conversation topics: equal cards, one-line text, filling the column so it ends level with the form (2 Dec) */}
                             <div className="lg:flex-1 lg:flex lg:flex-col"><TopicCards /></div>
                         </div>
 
                         {/* Right Column: Contact Form */}
-                        <motion.div
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.2 }}
-                            className="w-full lg:w-[550px] bg-white rounded-[2.5rem] p-10 md:p-12 shadow-[0_20px_50px_rgba(76,29,149,0.05)] relative overflow-hidden border border-purple-100/50"
+                        <div
+                            style={{ "--fx-x": "20px", "--fx-y": "0px", "--fx-dur": ".6s", "--fx-delay": ".2s", "--fx-ease": "cubic-bezier(.22,1,.36,1)" } as React.CSSProperties}
+                            className="fx-in w-full lg:w-[550px] bg-white rounded-[2.5rem] p-10 md:p-12 shadow-[0_20px_50px_rgba(76,29,149,0.05)] relative overflow-hidden border border-purple-100/50"
                         >
                             <form className="relative z-10 space-y-6">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
-                                        <label className="text-sm font-bold text-neutral-600">First Name *</label>
+                                        <label htmlFor="ct-firstName" className="text-sm font-bold text-neutral-600">First Name *</label>
                                         <input
                                             type="text"
+                                            id="ct-firstName"
                                             name="firstName"
                                             value={formData.firstName}
                                             onChange={handleChange}
@@ -151,9 +149,10 @@ export default function ContactPage() {
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-sm font-bold text-neutral-600">Last Name *</label>
+                                        <label htmlFor="ct-lastName" className="text-sm font-bold text-neutral-600">Last Name *</label>
                                         <input
                                             type="text"
+                                            id="ct-lastName"
                                             name="lastName"
                                             value={formData.lastName}
                                             onChange={handleChange}
@@ -165,9 +164,10 @@ export default function ContactPage() {
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
-                                        <label className="text-sm font-bold text-neutral-600">Email *</label>
+                                        <label htmlFor="ct-email" className="text-sm font-bold text-neutral-600">Email *</label>
                                         <input
                                             type="email"
+                                            id="ct-email"
                                             name="email"
                                             value={formData.email}
                                             onChange={handleChange}
@@ -176,9 +176,10 @@ export default function ContactPage() {
                                         />
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-sm font-bold text-neutral-600">Phone Number *</label>
+                                        <label htmlFor="ct-phone" className="text-sm font-bold text-neutral-600">Phone Number *</label>
                                         <input
                                             type="tel"
+                                            id="ct-phone"
                                             name="phone"
                                             value={formData.phone}
                                             onChange={handleChange}
@@ -189,9 +190,10 @@ export default function ContactPage() {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-sm font-bold text-neutral-600">What&apos;s on your mind? *</label>
+                                    <label htmlFor="ct-subject" className="text-sm font-bold text-neutral-600">What&apos;s on your mind? *</label>
                                     <input
                                         type="text"
+                                        id="ct-subject"
                                         name="subject"
                                         value={formData.subject}
                                         onChange={handleChange}
@@ -201,8 +203,9 @@ export default function ContactPage() {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-sm font-bold text-neutral-600">Message *</label>
+                                    <label htmlFor="ct-message" className="text-sm font-bold text-neutral-600">Message *</label>
                                     <textarea
+                                        id="ct-message"
                                         name="message"
                                         value={formData.message}
                                         onChange={handleChange}
@@ -223,7 +226,7 @@ export default function ContactPage() {
                                     </StatefulButton>
                                 </div>
                             </form>
-                        </motion.div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -233,13 +236,22 @@ export default function ContactPage() {
                 <div className="ct-grid-lines ct-grid-lines--soft" aria-hidden />
                 <div className="container mx-auto px-4 relative z-10">
                     <div className="text-center mb-12">
-                        <h2 className="cm-rise cm-h2 font-serif">Three Cities. One Vision.</h2>
+                        <h2 className="cm-rise cm-h2 font-serif">Three Cities, One Vision</h2>
                         <p className="mt-5 text-[#4A3F5C] text-base md:text-lg leading-relaxed max-w-2xl mx-auto [text-wrap:balance]">
-                            Powered by teams working across continents to deliver world-class results.
+                            Powered by teams in Tampa, Chennai and London, working across continents to deliver world-class results.
                         </p>
                     </div>
 
                     <OfficeCards />
+
+                    {/* copy doc v7, Contact "Below": channel and profile links */}
+                    <p className="ct-follow mt-10 text-center text-[#4A3F5C] text-base md:text-lg leading-relaxed max-w-2xl mx-auto [text-wrap:balance]">
+                        Watch our Malayalam films on <a href="https://www.youtube.com/@ennitto" target="_blank" rel="noopener">Ennitto</a>, our Tamil films on{" "}
+                        <a href="https://www.youtube.com/channel/UCXWl6JIzlHIJCYbaCvV_VFg" target="_blank" rel="noopener">Ennamo</a> and founder stories on{" "}
+                        <a href="https://www.youtube.com/@TeqThots" target="_blank" rel="noopener">TeqDots</a>, all on YouTube. Follow Caimue on{" "}
+                        <a href="https://www.linkedin.com/company/caimue-inc" target="_blank" rel="noopener">LinkedIn</a> and{" "}
+                        <a href="https://www.instagram.com/caimue_inc/" target="_blank" rel="noopener">Instagram</a>.
+                    </p>
                 </div>
             </section>
             {/* Success Modal */}

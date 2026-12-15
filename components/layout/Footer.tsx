@@ -125,17 +125,17 @@ export function Footer() {
                                 ))}
                             </nav>
                             <div className="flex items-center gap-4">
-                                <a href="https://www.instagram.com/caimue_inc/" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-md border border-gray-100 flex items-center justify-center text-gray-400 hover:text-[var(--caimue-purple)] hover:border-gray-200 transition-all bg-gray-50/50">
+                                <a href="https://www.instagram.com/caimue_inc/" target="_blank" rel="noopener noreferrer" aria-label="Caimue on Instagram" className="w-11 h-11 rounded-md border border-gray-100 flex items-center justify-center text-gray-400 hover:text-[var(--caimue-purple)] hover:border-gray-200 transition-all bg-gray-50/50">
                                     <Instagram size={18} />
                                 </a>
-                                <a href="https://www.linkedin.com/company/caimue-inc" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-md border border-gray-100 flex items-center justify-center text-gray-400 hover:text-[var(--caimue-purple)] hover:border-gray-200 transition-all bg-gray-50/50">
+                                <a href="https://www.linkedin.com/company/caimue-inc" target="_blank" rel="noopener noreferrer" aria-label="Caimue on LinkedIn" className="w-11 h-11 rounded-md border border-gray-100 flex items-center justify-center text-gray-400 hover:text-[var(--caimue-purple)] hover:border-gray-200 transition-all bg-gray-50/50">
                                     <Linkedin size={18} />
                                 </a>
                             </div>
                         </div>
                     </div>
 
-                    <div className="mt-10 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-400 text-[13px] font-medium">
+                    <div className="mt-10 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-[13px] font-medium">
                         <p>© 2026 Caimue. All rights reserved.</p>
                         <p className="text-center">
                             <a href="https://www.youtube.com/@ennitto" target="_blank" rel="noopener noreferrer" className="hover:text-gray-600 transition-colors">Ennitto</a>

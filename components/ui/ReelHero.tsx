@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { FloatingScribbles } from "@/components/effects/FloatingScribbles";
 import { HeroGrid } from "@/components/effects/HeroGrid";
+import { DeferredVideo } from "@/components/ui/DeferredVideo";
+import { posterAltFor } from "@/lib/films";
 import "./reel-hero.css";
 
 /**
@@ -27,15 +29,16 @@ export function ReelHero() {
         <section className="hlb">
             {/* its still frame is a CSS background (reel-hero.css), not a poster attribute: a poster downloads even on
                 phones, where this video is hidden (9 Dec speed pass) */}
-            <video className="hlb-reel" autoPlay muted loop playsInline preload="auto" aria-hidden>
-                {/* the purple grade is baked into the files (no blend layers to composite on every frame).
-                    Full size for desktop screens; the 1280px one for tablets and small laptops. Phones show the
-                    reel in a framed card instead (.hlb-screen, 3 Dec), so no source matches there and this one never downloads */}
-                <source src="/videos/hero-reel-1920.webm" type="video/webm" media="(min-width: 1280px)" />
-                <source src="/videos/hero-reel-1920.mp4" type="video/mp4" media="(min-width: 1280px)" />
-                <source src="/videos/hero-reel.webm" type="video/webm" media="(min-width: 768px)" />
-                <source src="/videos/hero-reel.mp4" type="video/mp4" media="(min-width: 768px)" />
-            </video>
+            {/* the purple grade is baked into the files (no blend layers to composite on every frame).
+                Full size for desktop screens; the 1280px one for tablets and small laptops. Phones show the
+                reel in a framed card instead (.hlb-screen, 3 Dec), so no source matches there and this one never downloads.
+                Both reels start downloading after the page has loaded (DeferredVideo, 14 Dec speed pass). */}
+            <DeferredVideo className="hlb-reel" sources={[
+                { src: "/videos/hero-reel-1920.webm", type: "video/webm", media: "(min-width: 1280px)" },
+                { src: "/videos/hero-reel-1920.mp4", type: "video/mp4", media: "(min-width: 1280px)" },
+                { src: "/videos/hero-reel.webm", type: "video/webm", media: "(min-width: 768px)" },
+                { src: "/videos/hero-reel.mp4", type: "video/mp4", media: "(min-width: 768px)" },
+            ]} />
             <div className="hlb-shade" aria-hidden />
 
             {/* the live hero's decoration: grain, the Bauhaus corner piece (disc, ring and a yellow dot riding the ring)
@@ -78,16 +81,16 @@ export function ReelHero() {
                 <div className="hlb-screen" aria-hidden>
                     {/* the poster is the video's own first frame (9 Dec), so the phone hero shows at once and the
                         reel starts on the same picture */}
-                    <video autoPlay muted loop playsInline preload="auto" poster="/videos/hero-reel-phone-poster.jpg">
-                        <source src="/videos/hero-reel-phone.mp4" type="video/mp4" media="(max-width: 767px)" />
-                    </video>
+                    <DeferredVideo poster="/videos/hero-reel-phone-poster.webp" sources={[
+                        { src: "/videos/hero-reel-phone.mp4", type: "video/mp4", media: "(max-width: 767px)" },
+                    ]} />
                 </div>
                 {/* id="hero-end": the homepage holds its first paint until the hero is parsed */}
                 <ul id="hero-end" className="cm-in cm-in--3 hlb-strip" aria-label="Our films">
                     {POSTERS.map((p) => (
                         <li key={p} className="hlb-card">
                             {/* no priority (9 Dec): the row is hidden on phones, and priority made phones download it anyway */}
-                            <Image src={p} alt={`${title(p)} poster`} fill sizes="(max-width: 767px) 40vw, 14vw" className="object-cover" />
+                            <Image src={p} alt={posterAltFor(p, `${title(p)} poster`)} fill sizes="(max-width: 767px) 40vw, 14vw" className="object-cover" />
                         </li>
                     ))}
                 </ul>

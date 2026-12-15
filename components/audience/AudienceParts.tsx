@@ -5,10 +5,32 @@ import { BrandGround } from "@/components/ui/BrandGround";
 import { HeroGrid } from "@/components/effects/HeroGrid";
 import { FloatingScribbles } from "@/components/effects/FloatingScribbles";
 import { HandDrawnScribbles } from "@/components/effects/HandDrawnScribbles";
+import PriorityImg from "./PriorityImg";
+import { DeferredImg } from "@/components/ui/DeferredImg";
 import "./audience.css";
 
+/* Cut-out widths at 360px, 640px and the full 760px height (public/people/artists/*-360.webp, -640.webp; 14 Dec 2026
+   speed pass). The cut-outs show 320px tall on phones, 360px on tablets and 310px on desktops (audience.css), so
+   phones and 1x screens take a smaller file and high-density screens still get the full one. */
+const PERSON_W: Record<string, [number, number, number]> = {
+    "actor-2": [344, 611, 726], "writer-2": [249, 442, 525], "dop-3": [277, 492, 584], "editor-2": [278, 493, 586],
+};
+function personSrc(src: string) {
+    const base = src.replace(/\.webp$/, "");
+    const w = PERSON_W[base.split("/").pop()!];
+    if (!w) return { src };
+    const at = (h: number) => `${Math.ceil((w[2] * h) / 760)}px`;
+    return {
+        src,
+        srcSet: `${base}-360.webp ${w[0]}w, ${base}-640.webp ${w[1]}w, ${src} ${w[2]}w`,
+        sizes: `(min-width: 1280px) ${at(310)}, (min-width: 768px) ${at(360)}, ${at(320)}`,
+        width: w[2],
+        height: 760,
+    };
+}
+
 /** Inner-page hero on the site's purple ground (same layers as /about and /contact). */
-export function AudienceHero({ title }: { title: React.ReactNode }) {
+export function AudienceHero({ title, sub }: { title: React.ReactNode; sub?: string }) {
     return (
         <section className="au-hero">
             <BrandGround className="z-0" />
@@ -24,6 +46,8 @@ export function AudienceHero({ title }: { title: React.ReactNode }) {
             </div>
             <div className="container relative z-20 text-center">
                 <h1 className="au-hero-title font-serif cm-in">{title}</h1>
+                {/* one plain line under the slogan saying what the page is about (14 Dec 2026 SEO copy pass), styled like the Contact hero line */}
+                {sub && <p className="cm-in cm-in--2 au-hero-sub">{sub}</p>}
             </div>
         </section>
     );
@@ -90,7 +114,7 @@ export function AudienceCard({
     listLabel?: string;
     list?: string[];
     /** a person cut-out rising from the card's foot, as on the homepage cards (For Artists, 3 Dec 2026) */
-    person?: { src: string; alt: string; wide?: boolean };
+    person?: { src: string; alt: string; wide?: boolean; /** the first card on the page: load at once and first (it is the page's largest element on a phone); see PriorityImg for why it is a client component */ priority?: boolean };
 }) {
     return (
         <article className={`lc lc--${tone}${person ? " au-card--person" : " lc--plain"}`}>
@@ -111,8 +135,12 @@ export function AudienceCard({
             )}
             {person && (
                 <div className="lc-visual au-person">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className={`lc-cut${person.wide ? " lc-cut--wide" : ""}`} src={person.src} alt={person.alt} loading="lazy" decoding="async" />
+                    {person.priority ? (
+                        <PriorityImg className={`lc-cut${person.wide ? " lc-cut--wide" : ""}`} {...personSrc(person.src)} alt={person.alt} />
+                    ) : (
+                        // the cards after the first are below the fold: loaded once the page has settled (DeferredImg, 14 Dec)
+                        <DeferredImg className={`lc-cut${person.wide ? " lc-cut--wide" : ""}`} {...personSrc(person.src)} alt={person.alt} />
+                    )}
                 </div>
             )}
         </article>

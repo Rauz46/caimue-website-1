@@ -36,7 +36,7 @@ function Clip({ v, i, onPlay }: { v: ReelVideo; i: number; onPlay: () => void })
     return (
         <figure className={`br-clip${tall(v) ? " br-clip--short" : ""}${v.pillar ? " br-clip--pillar" : ""}`} style={{ ["--i" as string]: i } as React.CSSProperties}>
             <div className="br-frame" style={v.edge ? ({ ["--edge-top" as string]: v.edge[0], ["--edge-bot" as string]: v.edge[1] } as React.CSSProperties) : undefined}>
-                <a className="br-cover" href={watchUrl(v)} target="_blank" rel="noopener noreferrer" onClick={onPlay} aria-label={`Watch ${v.title} on ${v.via ?? "YouTube"}`}>
+                <a className="br-cover" href={watchUrl(v)} target="_blank" rel="noopener noreferrer" onClick={onPlay} aria-label={`Watch ${v.title} on ${v.via ?? "YouTube"}${v.short ? ", Short" : ""}, ${v.time}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img className={`br-img${v.bars ? " br-img--bars" : ""}`} src={poster(v)} alt="" loading="lazy" decoding="async" />
                     <span className="br-badges" aria-hidden>

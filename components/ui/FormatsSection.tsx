@@ -10,7 +10,7 @@ import { channels } from "@/components/ui/PlatformsSection";
 const formats: FfFormat[] = [
     {
         title: "Micro-Series",
-        text: "Vertical, made for the phone. One to two minute episodes that end on a hook, released as a season you can binge on Reels and Shorts.",
+        text: "Vertical micro-dramas, made for the phone. One to two minute episodes that end on a hook, released as a season you can binge on Reels and Shorts.",
         object: "/formats/micro-series-v2.webp",
         tag: "1–2 min",
     },
@@ -22,13 +22,13 @@ const formats: FfFormat[] = [
     },
     {
         title: "Feature Films",
-        text: "Our first Malayalam feature. Everything we make on the small screen is leading here.",
+        text: "Our first Malayalam feature film. Everything we make on the small screen is leading here.",
         object: "/formats/feature-films-v2.webp",
         tag: "In development",
     },
     {
         title: "Founder Stories",
-        text: "TeqDots and Startup Musings. Documentary-style conversations on how companies get built, in English.",
+        text: "TeqDots and Startup Musings. Documentary-style conversations with founders on how companies get built, in English.",
         object: "/formats/founder-stories-v3.webp",
         tag: "In English",
     },
@@ -57,7 +57,7 @@ export function FormatsSection() {
                     formats={formats}
                     channels={channels}
                     title={["From Our Channels", "To The Big Screen"]}
-                    text="Four formats from one studio, on homegrown channels that each have their own audience."
+                    text="Four formats from one studio, on homegrown YouTube channels that each have their own audience."
                 />
             </div>
         </section>

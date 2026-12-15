@@ -1,23 +1,20 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { HeroGrid } from "@/components/effects/HeroGrid";
 import Link from "next/link";
 
+// the same fade-up as before, now in CSS (.fx-in in components/effects/reveal-once.css): it plays on the first paint,
+// so the text no longer stays hidden until the scripts load (11 Dec 2026 speed pass)
 const fadeUp = (delay = 0) => ({
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.5, delay },
+    style: { "--fx-dur": ".5s", "--fx-delay": `${delay}s` } as React.CSSProperties,
 });
 
 function Section({ title, children, delay = 0 }: { title: string; children: React.ReactNode; delay?: number }) {
     return (
-        <motion.div {...fadeUp(delay)} className="mb-12">
+        <div {...fadeUp(delay)} className="fx-in mb-12">
             <h2 className="text-2xl font-bold text-[#2D2D2D] mb-4 font-serif border-l-4 border-[#7C3AED] pl-4">
                 {title}
             </h2>
             <div className="text-gray-600 leading-relaxed space-y-3 pl-5">{children}</div>
-        </motion.div>
+        </div>
     );
 }
 
@@ -29,7 +26,7 @@ export default function TermsPage() {
 
                 <div className="container max-w-4xl relative z-10">
                     {/* Header */}
-                    <motion.div {...fadeUp(0)} className="text-center mb-16">
+                    <div {...fadeUp(0)} className="fx-in text-center mb-16">
                         <span className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold bg-purple-50 text-[#7C3AED] border border-purple-100 mb-6">
                             Legal
                         </span>
@@ -39,17 +36,17 @@ export default function TermsPage() {
                         <p className="text-gray-500 text-base">
                             Effective date: April 24, 2026 &nbsp;·&nbsp; Last updated: April 24, 2026
                         </p>
-                    </motion.div>
+                    </div>
 
                     {/* Intro */}
-                    <motion.p {...fadeUp(0.1)} className="text-lg text-gray-700 mb-14 leading-relaxed bg-purple-50/50 border border-purple-100 rounded-2xl p-6">
+                    <p {...fadeUp(0.1)} className="fx-in text-lg text-gray-700 mb-14 leading-relaxed bg-purple-50/50 border border-purple-100 rounded-2xl p-6">
                         Welcome to <strong>Caimue Inc.</strong> ("Caimue," "we," "our," or "us"). By accessing or using <strong>caimue.com</strong> (the "Site") or any of our services, you agree to be bound by these Terms of Service ("Terms"). Please read them carefully. If you do not agree with any part of these Terms, please do not use our Site or services.
-                    </motion.p>
+                    </p>
 
                     {/* Sections */}
                     <Section title="1. About Caimue" delay={0.15}>
                         <p>
-                            Caimue is a video-first B2B marketing agency incorporated in the State of Florida, United States. We create corporate videos, LinkedIn media campaigns, and marketing websites for businesses, alongside original video content — including short films, regional digital series (FunShortz), and documentary-style business content (TeqDots) — across Tamil, Malayalam, and English. We also provide production funding, creative support, and distribution assistance for independent filmmakers.
+                            Caimue is a digital entertainment company incorporated in the State of Florida, United States. We create corporate videos, LinkedIn media campaigns, and marketing websites for businesses, alongside original video content — including short films, regional digital series (FunShortz), and documentary-style business content (TeqDots) — across Tamil, Malayalam, and English. We also provide production funding, creative support, and distribution assistance for independent filmmakers.
                         </p>
                         <p>
                             Our registered address is: 1211 Tech Blvd., Suite #23, Tampa, FL 33619, United States.
@@ -226,7 +223,7 @@ export default function TermsPage() {
                     </Section>
 
                     {/* Bottom nav */}
-                    <motion.div {...fadeUp(0.95)} className="mt-16 pt-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div {...fadeUp(0.95)} className="fx-in mt-16 pt-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
                         <Link
                             href="/"
                             className="text-gray-500 hover:text-[#7C3AED] transition-colors text-sm font-medium"
@@ -239,7 +236,7 @@ export default function TermsPage() {
                         >
                             View Privacy Policy →
                         </Link>
-                    </motion.div>
+                    </div>
                 </div>
             </section>
         </>

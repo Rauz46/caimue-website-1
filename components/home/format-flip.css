@@ -107,3 +107,31 @@ a.ff-ch__stk:focus-visible{ outline:2px solid #1B0B3A; outline-offset:6px; borde
   .ff-ch__stk img[data-n="TeqDots"]{ max-height:86px; }
   .ff-ch__stk img[data-n="Startup Musings"]{ max-height:98px; }
 }
+
+/* 15 Dec: the back face is sized to its own card, so the text and buttons always fit inside it (narrow cards on
+   360–390 phones and in the four-across row at ~1024 ran past the bottom edge). Same type, colours and order. */
+.ff-card{ container:ff-card / inline-size; }
+.ff-btn{ white-space:nowrap; }
+@container ff-card (max-width:310px){
+  .ff-layout--back{ padding:20px 16px; }
+  .ff-sub{ margin-top:12px !important; font-size:21px !important; }
+  .ff-text{ margin-top:6px; font-size:15px; line-height:1.4; }
+  .ff-btns{ margin-top:14px; gap:6px; }
+  .ff-btn{ min-height:40px; padding:0 14px; font-size:14px; }
+}
+@container ff-card (max-width:250px){
+  .ff-icon{ padding:6px 12px; font-size:12px; }
+  .ff-sub{ margin-top:10px !important; font-size:19px !important; }
+  .ff-text{ font-size:14px; line-height:1.38; }
+  .ff-btns{ margin-top:12px; }
+  .ff-btn{ min-height:38px; padding:0 12px; gap:6px; font-size:13.5px; }
+  .ff-btn--off small{ font-size:11px; }
+}
+@container ff-card (max-width:215px){
+  .ff-layout--back{ padding:16px 12px; }
+  .ff-sub{ font-size:18px !important; }
+  .ff-text{ font-size:13.5px; line-height:1.35; }
+  .ff-btn{ min-height:36px; }
+  /* "Coming soon" sits under the name instead of beside it */
+  .ff-btn--off{ flex-direction:column; gap:0; padding-block:4px; line-height:1.15; }
+}

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
-// Route segment config
-export const runtime = "edge";
+// Route segment config: no edge runtime (11 Dec 2026 speed pass). On the edge the icon was drawn again for every
+// request; without it Next draws it once at build time and serves it as a cached file. Same picture.
 
 // Image metadata
 export const size = {

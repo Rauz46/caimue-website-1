@@ -11,7 +11,7 @@ import { FloatingScribbles } from "@/components/effects/FloatingScribbles";
 import { HandDrawnScribbles } from "@/components/effects/HandDrawnScribbles";
 import { PlatformsSection } from "@/components/ui/PlatformsSection";
 import "./originals.css";
-import { LIBRARY, type Title } from "@/lib/films";
+import { LIBRARY, posterAlt, type Title } from "@/lib/films";
 
 // LIBRARY DATA: lib/films.ts (shared with the SEO data)
 
@@ -42,26 +42,33 @@ function Pills<T extends string>({ label, options, value, onChange }: { label: s
   );
 }
 
-function TitleCard({ t }: { t: Title }) {
+// intro: the cards on the page as it first loads. Their entrance is the same rise in CSS (fx-in) and framer starts them
+// already visible, so the posters (the page's largest element) paint at once instead of waiting for the scripts; cards
+// that appear after a filter click keep framer's entrance (11 Dec 2026 speed pass). first: the top poster loads first.
+const CARD_IN = { "--fx-y": "16px", "--fx-dur": ".35s", "--fx-ease": "cubic-bezier(.23,1,.32,1)" } as React.CSSProperties;
+
+function TitleCard({ t, intro, first }: { t: Title; intro: boolean; first: boolean }) {
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 16 }}
+      initial={intro ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-      className="or-card"
+      className={intro ? "or-card fx-in" : "or-card"}
+      style={intro ? CARD_IN : undefined}
     >
       <div className="or-poster">
         {t.remote ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={t.poster} alt={`${t.title} poster`} loading="lazy" decoding="async" />
+          <img src={t.poster} alt={posterAlt(t)} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} decoding="async" />
         ) : (
-          <Image src={t.poster} alt={`${t.title} poster`} fill sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px" />
+          <Image src={t.poster} alt={posterAlt(t)} fill sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 360px" loading={first ? "eager" : undefined} fetchPriority={first ? "high" : undefined} />
         )}
       </div>
       <div className="or-body">
-        <h3 className="or-title">{t.title}</h3>
+        {/* h2: the library sits straight under the page h1, so its titles are the next heading level (was h3, which skipped one); .or-title sets the look, so nothing changes on screen */}
+        <h2 className="or-title">{t.title}</h2>
         <p className="or-meta">
           {t.language} · {t.format === "Short films" ? "Short film" : t.format === "Founder stories" ? "Founder story" : t.format}
           {t.meta ? <> · {t.meta}</> : null}
@@ -81,6 +88,8 @@ function TitleCard({ t }: { t: Title }) {
 
 export default function OriginalsPage() {
   const [format, setFormat] = useState<(typeof FORMATS)[number]>("All");
+  // false until the visitor picks a filter: until then the cards are the ones the page loaded with
+  const [filtered, setFiltered] = useState(false);
 
   const shown = useMemo(
     () => LIBRARY.filter((t) => format === "All" || t.format === format),
@@ -105,8 +114,12 @@ export default function OriginalsPage() {
 
         <div className="relative z-20 max-w-4xl mx-auto px-6 text-center">
           <h1 className="cm-in text-4xl! md:text-5xl! lg:text-6xl! leading-[1.15]! tracking-tight mb-0! font-serif text-white! font-bold">
-            Our Originals.
+            Our Originals
           </h1>
+          {/* one plain line saying what the library is (14 Dec 2026 SEO copy pass), styled like the Contact hero line */}
+          <p className="cm-in cm-in--2 au-hero-sub">
+            Tamil and Malayalam short films, micro-series and founder stories by Caimue, released on Ennitto, Ennamo and TeqDots.
+          </p>
         </div>
       </section>
 
@@ -116,13 +129,13 @@ export default function OriginalsPage() {
         <HandDrawnScribbles />
         <div className="container relative z-10">
           <div className="or-filters">
-            <Pills label="Format" options={FORMATS} value={format} onChange={setFormat} />
+            <Pills label="Format" options={FORMATS} value={format} onChange={(v) => { setFiltered(true); setFormat(v); }} />
           </div>
 
           {shown.length > 0 ? (
             <motion.div layout className="or-library">
-              {shown.map((t) => (
-                <TitleCard key={t.title} t={t} />
+              {shown.map((t, i) => (
+                <TitleCard key={t.title} t={t} intro={!filtered} first={!filtered && i === 0} />
               ))}
             </motion.div>
           ) : (
@@ -135,38 +148,29 @@ export default function OriginalsPage() {
       <section className="relative py-14 md:py-20 overflow-hidden" style={{ background: "#F1E6FF" }}>
         <div className="or-grid-lines" aria-hidden />
         <div className="container relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-10"
-          >
+          <div className="fx-view text-center mb-10">
             <h2 className="cm-rise cm-h2 font-serif mb-4">
-              On The <span className="text-[#5B299D]">Slate.</span>
+              On The <span className="text-[#5B299D]">Slate</span>
             </h2>
             <p className="text-[#4A3F5C] text-lg mx-auto max-w-xl [text-wrap:balance]">
               What we are writing, shooting and editing right now.
             </p>
-          </motion.div>
+          </div>
 
           <div className="or-slate">
             {[
               { title: "Mirror", line: "Malayalam short film", tone: "cm-disc--purple" },
-              { title: "Untitled Feature", line: "Malayalam", note: "In development.", tone: "cm-disc--pink" },
+              { title: "Untitled Feature", line: "Malayalam feature film", note: "In development.", tone: "cm-disc--pink" },
             ].map((s, i) => (
-              <motion.div
+              <div
                 key={s.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: i * 0.08 }}
-                className={`or-slate-card cm-disc ${s.tone} [--ds:180px]`}
+                className={`fx-view or-slate-card cm-disc ${s.tone} [--ds:180px]`}
+                style={{ "--fx-y": "24px", "--fx-dur": ".55s", "--fx-delay": `${i * 0.08}s` } as React.CSSProperties}
               >
                 <h3 className="font-serif text-2xl md:text-[1.75rem] font-bold leading-tight">{s.title}</h3>
                 <p className="mt-2 text-base font-medium">{s.line}</p>
                 {s.note ? <p className="mt-1 text-base">{s.note}</p> : null}
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -178,13 +182,7 @@ export default function OriginalsPage() {
       {/* ===== Banner 5: Close ===== */}
       <section className="relative py-16 md:py-20 overflow-hidden" style={{ background: "#FFFFFF" }}>
         <div className="or-grid-lines" aria-hidden />
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="container relative z-10 text-center"
-        >
+        <div className="fx-view container relative z-10 text-center">
           <h2 className="cm-rise cm-h2 font-serif mb-8">
             Have A Story We <span className="text-[#5B299D]">Should Make?</span>
           </h2>
@@ -192,7 +190,7 @@ export default function OriginalsPage() {
             <Link href="/for-artists" className="btn-primary">For Artists</Link>
             <Link href="/for-brands" className="or-btn-ghost">For Brands</Link>
           </div>
-        </motion.div>
+        </div>
       </section>
     </div>
   );

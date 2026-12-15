@@ -1192,3 +1192,19 @@ h1, h2, h3, .cm-h2{ font-variant-numeric:lining-nums; }
 .logo-grid-cell img{ height:30px; max-width:62%; width:auto; object-fit:contain; filter:grayscale(1) brightness(.32); opacity:.82; transition:filter .25s ease, opacity .25s ease; }
 .logo-grid-cell:hover img{ filter:none; opacity:1; } /* hover shows the brand in its own colours */
 @media (max-width:767px){ .logo-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); } .logo-grid-cell{ height:76px; padding:0 10px; } .logo-grid-cell img{ height:22px; max-width:80%; } }
+
+/* decorative doodle words are images (public/deco, rendered from the original lettering) so search engines and AI readers skip them;
+   the image overhangs its box by the negative margin, so the layout box matches the old text exactly */
+.deco-img { display: inline-block; vertical-align: top; max-width: none; height: auto; pointer-events: none; user-select: none; }
+
+/* Contact Send button spinner (components/ui/stateful-button.tsx): a CSS turn instead of a framer-motion loop (11 Dec 2026 speed pass).
+   It animates `rotate`, not `transform`, so framer's inline scale(.5) on the same svg still applies. */
+@keyframes sb-spin { to { rotate: 360deg; } }
+.sb-spin { animation: sb-spin .3s linear infinite; }
+
+/* below-the-fold pictures that wait for the page to settle (components/ui/DeferredImg.tsx): keep their box, never show alt text before the file is set */
+img[data-defer]:not([src]) { visibility: hidden; }
+
+/* the plain line under an inner page's slogan (For Brands, For Artists, Originals; 14 Dec 2026 SEO copy pass).
+   Moved here from audience.css so the Originals hero, which does not load that file, uses the same rule */
+.au-hero-sub{ margin:18px auto 0; max-width:640px; color:rgba(255,255,255,.9); font-size:clamp(1.02rem, .95rem + .3vw, 1.18rem); line-height:1.6; font-weight:500; text-wrap:balance; }

@@ -107,17 +107,17 @@ export default function AboutPage() {
         {/* Floating handwritten doodles — desktop only */}
         <div className="cm-decor absolute inset-0 pointer-events-none overflow-hidden hidden md:block">
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.3 }}
-            className="absolute top-12 left-[8%] text-purple-400/25 text-5xl font-handwriting -rotate-12">ideas!</motion.span>
+            className="absolute top-12 left-[8%] text-purple-400/25 text-5xl font-handwriting -rotate-12"><img className="deco-img" loading="lazy" decoding="async" src="/deco/ideas-24.webp" alt="" aria-hidden="true" width={124} height={82} style={{ margin: -17 }} draggable={false} /></motion.span>
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.5 }}
-            className="absolute top-20 right-[10%] text-pink-400/20 text-4xl font-handwriting rotate-6">create ✦</motion.span>
+            className="absolute top-20 right-[10%] text-pink-400/20 text-4xl font-handwriting rotate-6"><img className="deco-img" loading="lazy" decoding="async" src="/deco/create-25.webp" alt="" aria-hidden="true" width={140} height={66} style={{ margin: -13 }} draggable={false} /></motion.span>
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.7 }}
-            className="absolute bottom-24 left-[12%] text-purple-500/20 text-3xl font-handwriting rotate-3">★ stories</motion.span>
+            className="absolute bottom-24 left-[12%] text-purple-500/20 text-3xl font-handwriting rotate-3"><img className="deco-img" loading="lazy" decoding="async" src="/deco/stories-26.webp" alt="" aria-hidden="true" width={121} height={58} style={{ margin: -11 }} draggable={false} /></motion.span>
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.9 }}
-            className="absolute bottom-16 right-[8%] text-pink-400/20 text-4xl font-handwriting -rotate-6">play →</motion.span>
+            className="absolute bottom-16 right-[8%] text-pink-400/20 text-4xl font-handwriting -rotate-6"><img className="deco-img" loading="lazy" decoding="async" src="/deco/play-27.webp" alt="" aria-hidden="true" width={110} height={66} style={{ margin: -13 }} draggable={false} /></motion.span>
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.6 }}
-            className="absolute top-1/2 left-[3%] text-purple-300/15 text-6xl font-handwriting -rotate-90">AI</motion.span>
+            className="absolute top-1/2 left-[3%] text-purple-300/15 text-6xl font-handwriting -rotate-90"><img className="deco-img" loading="lazy" decoding="async" src="/deco/ai-28.webp" alt="" aria-hidden="true" width={96} height={102} style={{ margin: -21 }} draggable={false} /></motion.span>
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.8 }}
-            className="absolute top-1/3 right-[3%] text-purple-300/15 text-5xl font-handwriting rotate-90">film</motion.span>
+            className="absolute top-1/3 right-[3%] text-purple-300/15 text-5xl font-handwriting rotate-90"><img className="deco-img" loading="lazy" decoding="async" src="/deco/film-29.webp" alt="" aria-hidden="true" width={94} height={82} style={{ margin: -17 }} draggable={false} /></motion.span>
 
           {/* Decorative circles */}
           <div className="absolute top-16 right-1/4 w-32 h-32 rounded-full border-2 border-dashed border-purple-300/15 animate-spin" style={{ animationDuration: "25s" }} />
@@ -129,13 +129,9 @@ export default function AboutPage() {
         <div className="relative z-10 container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             {/* Left — Our Story */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-center"
-            >
+            {/* fx-view: the same fade-up in CSS, so this text (the page's largest) shows on the first paint instead of
+                after the scripts load (11 Dec 2026 speed pass) */}
+            <div className="fx-view text-center">
               <h2 className="cm-rise cm-h2 mb-5 font-serif text-center [text-wrap:balance]">
                 It Started With{" "}
                 <span className="text-[#5B299D]">
@@ -149,15 +145,12 @@ export default function AboutPage() {
                 the stories. Today we make micro-series, short films and brand stories in Tamil and
                 Malayalam, and we are building toward our first Malayalam feature film.
               </p>
-            </motion.div>
+            </div>
 
             {/* Right — Our Culture image (values built in) */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="flex justify-center"
+            <div
+              className="fx-view flex justify-center"
+              style={{ "--fx-x": "30px", "--fx-y": "0px", "--fx-delay": ".15s" } as React.CSSProperties}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <Image
@@ -165,10 +158,10 @@ export default function AboutPage() {
                 alt="The Caimue crew on set — driven by passion, integrity, and performance"
                 width={1108}
                 height={854}
-                sizes="(max-width: 768px) 92vw, 660px"
+                sizes="(max-width: 768px) 88vw, 660px"
                 className="w-full max-w-[660px] h-auto object-contain"
               />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -191,13 +184,13 @@ export default function AboutPage() {
         {/* Floating doodles — desktop only */}
         <div className="cm-decor absolute inset-0 pointer-events-none overflow-hidden hidden md:block">
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.3 }}
-            className="absolute top-16 left-[6%] text-purple-300/20 text-5xl font-handwriting -rotate-12">team!</motion.span>
+            className="absolute top-16 left-[6%] text-purple-300/20 text-5xl font-handwriting -rotate-12"><img className="deco-img" loading="lazy" decoding="async" src="/deco/team-30.webp" alt="" aria-hidden="true" width={124} height={82} style={{ margin: -17 }} draggable={false} /></motion.span>
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.5 }}
-            className="absolute top-24 right-[8%] text-pink-300/20 text-4xl font-handwriting rotate-8">creators ✦</motion.span>
+            className="absolute top-24 right-[8%] text-pink-300/20 text-4xl font-handwriting rotate-8"><img className="deco-img" loading="lazy" decoding="async" src="/deco/creators-31.webp" alt="" aria-hidden="true" width={166} height={66} style={{ margin: -13 }} draggable={false} /></motion.span>
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.7 }}
-            className="absolute bottom-20 left-[10%] text-amber-300/20 text-3xl font-handwriting rotate-3">★ builders</motion.span>
+            className="absolute bottom-20 left-[10%] text-amber-300/20 text-3xl font-handwriting rotate-3"><img className="deco-img" loading="lazy" decoding="async" src="/deco/builders-32.webp" alt="" aria-hidden="true" width={131} height={58} style={{ margin: -11 }} draggable={false} /></motion.span>
           <motion.span initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.9 }}
-            className="absolute bottom-24 right-[6%] text-blue-300/20 text-4xl font-handwriting -rotate-6">dreamers →</motion.span>
+            className="absolute bottom-24 right-[6%] text-blue-300/20 text-4xl font-handwriting -rotate-6"><img className="deco-img" loading="lazy" decoding="async" src="/deco/dreamers-33.webp" alt="" aria-hidden="true" width={173} height={66} style={{ margin: -13 }} draggable={false} /></motion.span>
 
           {/* Decorative shapes */}
           <div className="absolute top-12 right-1/4 w-24 h-24 rounded-full border-2 border-dashed border-purple-200/20 animate-spin" style={{ animationDuration: "30s" }} />
@@ -214,13 +207,7 @@ export default function AboutPage() {
 
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           {/* Heading */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-6"
-          >
+          <div className="fx-view text-center mb-6">
             <h2 className="cm-rise cm-h2 mb-4 font-serif">
               Meet the Caimue{" "}
               <span className="text-[#5B299D]">
@@ -230,7 +217,7 @@ export default function AboutPage() {
             <p className="text-[#4A3F5C] text-lg mx-auto font-sans md:whitespace-nowrap">
               A small, mighty team of builders, creators, and dreamers who refuse to play it safe.
             </p>
-          </motion.div>
+          </div>
 
           {/* the crew, ported 1:1 from the ignitho.com/about Leadership Team cards (2 Dec) */}
           <div className="mt-10 md:mt-12">
@@ -255,18 +242,12 @@ export default function AboutPage() {
         />
         <div className="relative z-10 max-w-6xl mx-auto px-6">
           {/* Heading */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
+          <div className="fx-view text-center mb-12">
             <h2 className="cm-rise cm-h2 mb-0 font-serif">
               What We{" "}
               <span className="text-[#5B299D]">Believe</span>
             </h2>
-          </motion.div>
+          </div>
 
           {/* the beliefs as a port of the commitments cards on microsoft.com/en-us/about, with our film stills (2 Dec) */}
           <Beliefs beliefs={beliefs} />

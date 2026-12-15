@@ -30,7 +30,13 @@ export function CrewGrid({ crew }: { crew: CrewMember[] }) {
                         head={
                             <div className="cg-head">
                                 <div className="cg-avatar" style={{ "--rim": RIM[key(p.image)] ?? "142,99,224" } as CSSProperties}>
-                                    <img src={p.image} alt={p.name} loading="lazy" decoding="async" />
+                                    {/* 96/140/280px copies (public/team/v3/96, 140, 280): the avatar is 76px on phones and 88px
+                                        from 1024px, so each screen takes the smallest sharp one (280 covers 3x screens);
+                                        the 800px originals stay for the structured data (11 and 14 Dec 2026 speed passes) */}
+                                    <img src={p.image.replace("/team/v3/", "/team/v3/280/")}
+                                        srcSet={`${p.image.replace("/team/v3/", "/team/v3/96/")} 96w, ${p.image.replace("/team/v3/", "/team/v3/140/")} 140w, ${p.image.replace("/team/v3/", "/team/v3/280/")} 280w`}
+                                        sizes="(min-width: 1024px) 88px, 76px"
+                                        alt={p.name} width={280} height={280} loading="lazy" decoding="async" />
                                 </div>
                                 <div className="cg-id">
                                     <h3 className="lc-title cg-name">{p.name}</h3>

@@ -20,3 +20,23 @@
   .cm-disc:is(.rv-wait, .rv-in)::before{ animation: cm-disc-in .9s cubic-bezier(.22,1,.36,1) var(--rv-d, 0ms) both; }
   .rv-wait, .rv-wait::before{ animation-play-state: paused !important; }
 }
+
+/* Fade-and-slide entrances that need no JavaScript (11 Dec 2026 speed pass). They replace framer-motion's
+   initial/animate and initial/whileInView, which sent the content hidden (opacity 0) until the scripts had loaded, so
+   on a phone the page's main text or poster stayed invisible for seconds. Same motion as before, set per element:
+   --fx-x / --fx-y start offset, --fx-dur, --fx-delay, --fx-ease (framer's default with a duration is ease-in-out).
+   .fx-in plays on the first paint (was `animate`). .fx-view (was `whileInView`) also plays on the first paint when it
+   is on screen; if it is still below the fold once the page is ready, RevealOnce holds it (.rv-wait) and plays it
+   (.rv-in) when it scrolls into view. The second keyframe name makes that a fresh run. */
+@keyframes fx-in{ from{ opacity:0; translate: var(--fx-x, 0px) var(--fx-y, 20px); } to{ opacity:1; translate: 0 0; } }
+@keyframes fx-in-b{ from{ opacity:0; translate: var(--fx-x, 0px) var(--fx-y, 20px); } to{ opacity:1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference){
+  .fx-in, .fx-view{ animation: fx-in var(--fx-dur, .6s) var(--fx-ease, cubic-bezier(.42,0,.58,1)) var(--fx-delay, 0s) both; }
+  .fx-view:is(.rv-wait, .rv-in){ animation-name: fx-in-b; }
+}
+/* the hero/footer line grid fades in once on the first paint (was framer-motion, which ignored reduced motion too) */
+@keyframes fx-fade{ from{ opacity:0; } to{ opacity:1; } }
+.hero-grid-in{ animation: fx-fade 1.2s cubic-bezier(0,0,.58,1) both; }
+/* one-shot entrances keep running when AnimationGate marks their section off screen, as the framer versions did
+   (only the looping animations should wait); a held .rv-wait stays held */
+.cm-off :is(.fx-in, .fx-view, .hero-grid-in):not(.rv-wait){ animation-play-state: running !important; }

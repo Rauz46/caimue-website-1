@@ -62,3 +62,8 @@
 @media (prefers-reduced-motion: reduce){
   .ct-door, .ct-door:hover{ transition:none; transform:none; }
 }
+
+/* channel + profile links under the office cards (copy doc: Contact "Below") */
+.ct-follow a{ color:#6D28D9; font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; transition:opacity .18s ease; }
+.ct-follow a:hover{ opacity:.75; }
+.ct-follow a:focus-visible{ outline:2px solid #6D28D9; outline-offset:3px; border-radius:4px; }

@@ -9,6 +9,7 @@ import { SmoothScroll } from "@/components/effects/SmoothScroll";
 import { AnimationGate } from "@/components/effects/AnimationGate";
 import { RevealOnce } from "@/components/effects/RevealOnce";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SeoDiffOverlay } from "@/components/dev/SeoDiffOverlay";
 import { organizationLd, websiteLd } from "@/lib/seo";
 import Script from "next/script";
 
@@ -52,7 +53,7 @@ const caveat = Caveat({
   preload: false, // decorative handwriting only
 });
 
-const SITE_TITLE = "Caimue | Tamil and Malayalam Micro-Series, Short Films and Originals";
+const SITE_TITLE = "Caimue | Tamil and Malayalam Micro-Series and Short Films";
 const SITE_DESCRIPTION = "Caimue is a digital entertainment company making micro-series, short films and feature films in Tamil and Malayalam, and story-led video for brands.";
 const SHARE_IMAGE = { url: "/og/home.jpg", width: 1200, height: 630, alt: "Caimue: Tamil and Malayalam micro-series, short films and originals" };
 
@@ -66,6 +67,8 @@ export const metadata: Metadata = {
   publisher: "Caimue Inc.",
   applicationName: "Caimue",
   category: "entertainment",
+  // Google Search Console ownership check (the HTML tag method); keep it, or the site stops being verified
+  verification: { google: "0345RSreuQD4nbwMItblQCm9Ze3zJdsGJNh93q3B8TQ" },
   // every page may be indexed, with large image previews and full snippets for search and answer engines;
   // pages that must stay out (the design lab) set their own robots
   robots: {
@@ -110,6 +113,8 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </ThemeProvider>
+        {/* SEO copy review (15 Dec): outlines changed text, hover shows the old copy; only on dev.caimue.com and local dev */}
+        <SeoDiffOverlay />
         {/* Google Analytics 4 (9 Dec 2026): off until NEXT_PUBLIC_GA_ID is set (Vercel > Settings > Environment Variables).
             Loaded after the page has finished loading, so it never slows the first view */}
         {GA_ID && (

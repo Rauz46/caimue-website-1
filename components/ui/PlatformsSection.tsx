@@ -52,9 +52,11 @@ export type Channel = {
     delay: number;
 };
 
+// logos: webp copies sized for how they show (64-80px tall, so ~3x for sharp phones) in public/logos/channels;
+// the large PNG originals stay for the old /platforms pages (11 Dec 2026 speed pass)
 export const channels: Channel[] = [
     {
-        logo: "/ennitto%20final.png",
+        logo: "/logos/channels/ennitto.webp",
         logoClass: "h-16",
         name: "Ennitto",
         language: "Malayalam",
@@ -66,11 +68,11 @@ export const channels: Channel[] = [
         delay: 0.2,
     },
     {
-        logo: "/ennamo%20new.png",
+        logo: "/logos/channels/ennamo.webp",
         logoClass: "h-16",
         name: "Ennamo",
         language: "Tamil",
-        description: "Original Tamil shorts and micro-series, made in Chennai.",
+        description: "Original Tamil short films and micro-series, made in Chennai.",
         youtube: "https://www.youtube.com/channel/UCXWl6JIzlHIJCYbaCvV_VFg",
         instagram: "https://www.instagram.com/caimue_inc",
         from: "#6D5BF0",
@@ -78,7 +80,7 @@ export const channels: Channel[] = [
         delay: 0.3,
     },
     {
-        logo: "/logos/teqdots-logo.png",
+        logo: "/logos/channels/teqdots.webp",
         logoClass: "h-[72px]",
         name: "TeqDots",
         language: "English",
@@ -90,7 +92,7 @@ export const channels: Channel[] = [
         delay: 0.4,
     },
     {
-        logo: "/startup%20musings%20final.png",
+        logo: "/logos/channels/startup-musings.webp",
         logoClass: "h-20",
         name: "Startup Musings",
         language: "Coming soon",
@@ -200,7 +202,7 @@ export function PlatformsSection() {
                     Our Channels
                 </h2>
                 <p className="mt-5 text-[#4A3F5C] text-base md:text-lg leading-relaxed max-w-2xl [text-wrap:balance]">
-                    Homegrown channels, each with its own audience.
+                    Homegrown YouTube channels, each with its own audience.
                 </p>
             </motion.div>
 
